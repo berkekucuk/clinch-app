@@ -121,7 +121,7 @@ fun InteractionListScreen(
                             else -> ""
                         }
                         Text(
-                            text = AppTheme.strings.toUpperCase(title),
+                            text = title,
                             fontWeight = FontWeight.Bold,
                             fontSize = 20.sp,
                         )

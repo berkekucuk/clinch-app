@@ -121,7 +121,7 @@ fun NewsScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = AppTheme.strings.newsTitle.uppercase(),
+                            text = AppTheme.strings.newsTitle,
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.titleLarge
                         )

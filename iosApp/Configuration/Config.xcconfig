@@ -5,3 +5,9 @@ PRODUCT_BUNDLE_IDENTIFIER=com.berkekucuk.mmaapp.MMAapp$(TEAM_ID)
 
 CURRENT_PROJECT_VERSION=1
 MARKETING_VERSION=1.0
+
+GOOGLE_IOS_CLIENT_ID=284926144570-gqej8p5b4ds4vupqam0p0vrshbfbucls.apps.googleusercontent.com
+GOOGLE_IOS_REVERSED_CLIENT_ID=com.googleusercontent.apps.284926144570-gqej8p5b4ds4vupqam0p0vrshbfbucls
+GOOGLE_WEB_CLIENT_ID=284926144570-kntkhckea50gbtjno751biqh1189l1qu.apps.googleusercontent.com
+
+OTHER_LDFLAGS = $(inherited) -force_load $(DERIVED_FILE_DIR)/GoogleSignInCategories/libGoogleSignInCategories.a

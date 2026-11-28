@@ -17,34 +17,35 @@ import androidx.compose.ui.unit.sp
 fun PrivacyPolicyText(modifier: Modifier = Modifier) {
 
     val termsText = AppTheme.strings.menuSignInTerms
-    val privacyStr = AppTheme.strings.menuSignInPrivacyPolicy
+    val links = listOf(
+        AppTheme.strings.menuSignInTermsOfService to AppTheme.strings.termsOfServiceUrl,
+        AppTheme.strings.menuSignInPrivacyPolicy to AppTheme.strings.privacyPolicyUrl
+    )
+        .map { (label, url) -> Triple(termsText.indexOf(label), label, url) }
+        .filter { (startIndex, _, _) -> startIndex >= 0 }
+        .sortedBy { (startIndex, _, _) -> startIndex }
 
     val annotatedString = buildAnnotatedString {
-        val startIndex = termsText.indexOf(privacyStr)
+        var cursor = 0
 
-        if (startIndex >= 0) {
-            val endIndex = startIndex + privacyStr.length
-            append(termsText.substring(0, startIndex))
+        links.forEach { (startIndex, label, url) ->
+            append(termsText.substring(cursor, startIndex))
 
-            pushLink(
-                LinkAnnotation.Url(
-                    url = "https://www.termsfeed.com/live/0be34d50-def3-48ea-b982-75635a10803b"
-                )
-            )
+            pushLink(LinkAnnotation.Url(url = url))
             withStyle(
                 style = SpanStyle(
                     color = AppTheme.colors.textPrimary,
                     textDecoration = TextDecoration.Underline
                 )
             ) {
-                append(termsText.substring(startIndex, endIndex))
+                append(label)
             }
             pop()
 
-            append(termsText.substring(endIndex))
-        } else {
-            append(termsText)
+            cursor = startIndex + label.length
         }
+
+        append(termsText.substring(cursor))
     }
 
     Text(

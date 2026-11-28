@@ -51,14 +51,7 @@ fun SignInBottomSheet(
                 modifier = Modifier.padding(bottom = 8.dp)
             )
 
-            if (!isIos) {
-                SocialSignInButton(
-                    text = AppTheme.strings.menuSignInWithGoogle,
-                    icon = Res.drawable.ic_google_logo,
-                    onClick = onStartGoogleSignIn,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            } else {
+            if (isIos) {
                 SocialSignInButton(
                     text = AppTheme.strings.menuSignInWithApple,
                     icon = Res.drawable.apple_logo,
@@ -66,6 +59,13 @@ fun SignInBottomSheet(
                     modifier = Modifier.fillMaxWidth()
                 )
             }
+
+            SocialSignInButton(
+                text = AppTheme.strings.menuSignInWithGoogle,
+                icon = Res.drawable.ic_google_logo,
+                onClick = onStartGoogleSignIn,
+                modifier = Modifier.fillMaxWidth()
+            )
 
             Spacer(modifier = Modifier.height(8.dp))
 

@@ -169,10 +169,11 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
+				"$(DERIVED_FILE_DIR)/GoogleSignInCategories/libGoogleSignInCategories.a",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "set -e\nif [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\nelse\n  cd \"$SRCROOT/..\"\n  ./gradlew :composeApp:embedAndSignAppleFrameworkForXcode\nfi\n\n# compose-auth bundles GoogleSignIn (with GoogleUtilities/Promises) into ComposeApp.\n# Its ObjC categories are only linked with -ObjC, but -ObjC also loads those bundled\n# GoogleUtilities/Promises copies, which clash with Firebase's (duplicate symbols).\n# So force-load only the GoogleSignIn stack's category objects (see OTHER_LDFLAGS).\nCATEGORIES_DIR=\"$DERIVED_FILE_DIR/GoogleSignInCategories\"\nrm -rf \"$CATEGORIES_DIR\"\nmkdir -p \"$CATEGORIES_DIR\"\ncd \"$CATEGORIES_DIR\"\nar -x \"$SRCROOT/../composeApp/build/xcode-frameworks/$CONFIGURATION/$SDK_NAME/ComposeApp.framework/ComposeApp\" \\\n  NSBundle+GID3PAdditions.m.o \\\n  OIDAuthState+IOS.m.o \\\n  OIDAuthorizationService+IOS.m.o \\\n  DCAppAttestService+GACAppAttestService.m.o \\\n  DCDevice+GACDeviceCheckTokenGenerator.m.o \\\n  GACAppCheckToken+APIResponse.m.o \\\n  GACAppCheckStoredToken+GACAppCheckToken.m.o \\\n  NSURLSession+GACPromises.m.o\nar -rcs libGoogleSignInCategories.a *.o\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

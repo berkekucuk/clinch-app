@@ -88,7 +88,7 @@ val TrStrings = AppStrings(
     rankingsChampionRankLabel = "C",
     tabOverview = "Genel",
     tabFights = "Dövüşler",
-    fighterDetailLabelWeightClass = "Siklet",
+    fighterDetailLabelWeightClass = "Sıklet",
     fighterDetailLabelKoTkoRate = "KO/TKO Oranı",
     fighterDetailLabelSubRate = "Pes Ettirme Oranı",
     fighterDetailLabelHeight = "Boy",
@@ -207,20 +207,20 @@ val TrStrings = AppStrings(
     navMenu = "Menü",
     weightClassDisplayName = { id ->
         when (id.uppercase()) {
-            "SW" -> "Kadınlar Saman Siklet"
-            "FLW" -> "Sinek Siklet"
-            "W_FLW" -> "Kadınlar Sinek Siklet"
-            "BW" -> "Horoz Siklet"
-            "W_BW" -> "Kadınlar Horoz Siklet"
-            "FW" -> "Tüy Siklet"
-            "W_FW" -> "Kadınlar Tüy Siklet"
-            "LW" -> "Hafif Siklet"
-            "WW" -> "Welter Siklet"
-            "MW" -> "Orta Siklet"
-            "LHW" -> "Hafif Ağır Siklet"
-            "HW" -> "Ağır Siklet"
-            "CW" -> "Ara Siklet"
-            "OW" -> "Açık Siklet"
+            "SW" -> "Kadınlar Saman Sıklet"
+            "FLW" -> "Sinek Sıklet"
+            "W_FLW" -> "Kadınlar Sinek Sıklet"
+            "BW" -> "Horoz Sıklet"
+            "W_BW" -> "Kadınlar Horoz Sıklet"
+            "FW" -> "Tüy Sıklet"
+            "W_FW" -> "Kadınlar Tüy Sıklet"
+            "LW" -> "Hafif Sıklet"
+            "WW" -> "Welter Sıklet"
+            "MW" -> "Orta Sıklet"
+            "LHW" -> "Hafif Ağır Sıklet"
+            "HW" -> "Ağır Sıklet"
+            "CW" -> "Ara Sıklet"
+            "OW" -> "Açık Sıklet"
             "MENS_P4P" -> "Erkekler Pound-for-Pound"
             "WOMENS_P4P" -> "Kadınlar Pound-for-Pound"
             else -> id

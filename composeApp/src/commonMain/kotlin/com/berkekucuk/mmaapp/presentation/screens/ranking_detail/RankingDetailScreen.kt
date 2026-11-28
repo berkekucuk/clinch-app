@@ -86,7 +86,7 @@ fun RankingDetailScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = AppTheme.strings.toUpperCase(AppTheme.strings.weightClassDisplayName(state.weightClassId)),
+                            text = AppTheme.strings.weightClassDisplayName(state.weightClassId),
                             fontWeight = FontWeight.Bold,
                             fontSize = 20.sp,
                         )

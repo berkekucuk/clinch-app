@@ -105,7 +105,7 @@ fun RankingScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = AppTheme.strings.rankingsTitle.uppercase(),
+                            text = AppTheme.strings.rankingsTitle,
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.titleLarge
                         )

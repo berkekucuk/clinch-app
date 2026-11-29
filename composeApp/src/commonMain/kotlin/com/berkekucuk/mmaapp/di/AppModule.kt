@@ -1,16 +1,16 @@
 package com.berkekucuk.mmaapp.di
 
-import com.berkekucuk.mmaapp.presentation.screens.news_detail.NewsDetailViewModel
-import com.berkekucuk.mmaapp.presentation.screens.news_edit.NewsEditViewModel
-import com.berkekucuk.mmaapp.presentation.screens.news.NewsViewModel
-import com.berkekucuk.mmaapp.domain.repository.NewsRepository
-import com.berkekucuk.mmaapp.data.repository.NewsRepositoryImpl
-import com.berkekucuk.mmaapp.data.remote.supabase.NewsSupabaseAPI
-import com.berkekucuk.mmaapp.data.remote.datasource.NewsRemoteDataSource
-import com.berkekucuk.mmaapp.data.remote.datasource.NewsCommentRemoteDataSource
-import com.berkekucuk.mmaapp.data.remote.supabase.NewsCommentSupabaseAPI
-import com.berkekucuk.mmaapp.data.repository.NewsCommentRepositoryImpl
-import com.berkekucuk.mmaapp.domain.repository.NewsCommentRepository
+import com.berkekucuk.mmaapp.presentation.screens.feed.FeedViewModel
+import com.berkekucuk.mmaapp.presentation.screens.feed_detail.FeedDetailViewModel
+import com.berkekucuk.mmaapp.presentation.screens.feed_edit.FeedEditViewModel
+import com.berkekucuk.mmaapp.data.remote.datasource.FeedCommentRemoteDataSource
+import com.berkekucuk.mmaapp.data.remote.supabase.FeedCommentSupabaseAPI
+import com.berkekucuk.mmaapp.data.repository.FeedCommentRepositoryImpl
+import com.berkekucuk.mmaapp.domain.repository.FeedCommentRepository
+import com.berkekucuk.mmaapp.domain.repository.FeedRepository
+import com.berkekucuk.mmaapp.data.repository.FeedRepositoryImpl
+import com.berkekucuk.mmaapp.data.remote.supabase.FeedSupabaseAPI
+import com.berkekucuk.mmaapp.data.remote.datasource.FeedRemoteDataSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -172,7 +172,7 @@ val appModule = module {
     }
 
     single {
-        get<AppDatabase>().newsDao()
+        get<AppDatabase>().feedDao()
     }
 
     // remote data source
@@ -212,12 +212,12 @@ val appModule = module {
         FightSupabaseAPI(client = get())
     }
 
-    single<NewsRemoteDataSource> {
-        NewsSupabaseAPI(client = get())
+    single<FeedRemoteDataSource> {
+        FeedSupabaseAPI(client = get())
     }
 
-    single<NewsCommentRemoteDataSource> {
-        NewsCommentSupabaseAPI(client = get())
+    single<FeedCommentRemoteDataSource> {
+        FeedCommentSupabaseAPI(client = get())
     }
 
     single<EventCommentRemoteDataSource> {
@@ -336,16 +336,16 @@ val appModule = module {
         )
     }
 
-    single<NewsRepository> {
-        NewsRepositoryImpl(
+    single<FeedRepository> {
+        FeedRepositoryImpl(
             remoteDataSource = get(),
             dao = get(),
             rateLimiter = get()
         )
     }
 
-    single<NewsCommentRepository> {
-        NewsCommentRepositoryImpl(
+    single<FeedCommentRepository> {
+        FeedCommentRepositoryImpl(
             remoteDataSource = get(),
             rateLimiter = get()
         )
@@ -393,13 +393,13 @@ val appModule = module {
     }
 
     viewModel {
-        NewsViewModel(
+        FeedViewModel(
             repository = get(),
         )
     }
 
     viewModel {
-        NewsDetailViewModel(
+        FeedDetailViewModel(
             repository = get(),
             commentRepository = get(),
             userRepository = get(),
@@ -410,7 +410,7 @@ val appModule = module {
     }
 
     viewModel {
-        NewsEditViewModel(
+        FeedEditViewModel(
             repository = get(),
             savedStateHandle = get()
         )

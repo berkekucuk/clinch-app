@@ -1,7 +1,5 @@
 package com.berkekucuk.mmaapp.data.local
 
-import com.berkekucuk.mmaapp.data.local.dao.NewsDao
-import com.berkekucuk.mmaapp.data.local.entity.NewsArticleEntity
 import androidx.room.ConstructedBy
 import androidx.room.Database
 import androidx.room.RoomDatabase
@@ -32,6 +30,8 @@ import com.berkekucuk.mmaapp.data.local.entity.SyncedYearEntity
 import com.berkekucuk.mmaapp.data.local.entity.UserEntity
 import com.berkekucuk.mmaapp.data.local.entity.WeeklyLeaderboardEntity
 import com.berkekucuk.mmaapp.data.local.entity.WeightClassEntity
+import com.berkekucuk.mmaapp.data.local.dao.FeedDao
+import com.berkekucuk.mmaapp.data.local.entity.FeedPostEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 
@@ -51,9 +51,9 @@ import kotlinx.coroutines.IO
         InteractionEntity::class,
         BlockedUserEntity::class,
         WeeklyLeaderboardEntity::class,
-        NewsArticleEntity::class
+        FeedPostEntity::class
     ],
-    version = 43,
+    version = 44,
 )
 
 @TypeConverters(Converters::class)
@@ -70,7 +70,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun fightOddsDao(): FightOddsDao
     abstract fun interactionDao(): InteractionDao
     abstract fun weeklyLeaderboardDao(): WeeklyLeaderboardDao
-    abstract fun newsDao(): NewsDao
+    abstract fun feedDao(): FeedDao
 }
 
 @Suppress("KotlinNoActualForExpect")

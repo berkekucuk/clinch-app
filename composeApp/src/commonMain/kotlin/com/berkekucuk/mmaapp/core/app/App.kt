@@ -1,7 +1,7 @@
 package com.berkekucuk.mmaapp.core.app
 
-import com.berkekucuk.mmaapp.presentation.screens.news_detail.NewsDetailScreenRoot
-import com.berkekucuk.mmaapp.presentation.screens.news_edit.NewsEditScreenRoot
+import com.berkekucuk.mmaapp.presentation.screens.feed_detail.FeedDetailScreenRoot
+import com.berkekucuk.mmaapp.presentation.screens.feed_edit.FeedEditScreenRoot
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -174,8 +174,8 @@ fun App() {
                     onNavigateToSendNotification = {
                         rootNavController.safeNavigate(navigationThrottle, Route.SendNotification)
                     },
-                    onNavigateToNewsDetail = { articleId ->
-                        rootNavController.safeNavigate(navigationThrottle, Route.NewsDetail(articleId))
+                    onNavigateToFeedDetail = { postId ->
+                        rootNavController.safeNavigate(navigationThrottle, Route.FeedDetail(postId))
                     },
                 )
             }
@@ -206,30 +206,30 @@ fun App() {
                 )
             }
 
-            composable<Route.NewsDetail>(
+            composable<Route.FeedDetail>(
                 enterTransition = NavTransitions.slideFromRight,
                 exitTransition = NavTransitions.slideOutToLeft,
                 popEnterTransition = NavTransitions.slideFromLeft,
                 popExitTransition = NavTransitions.slideOutToRight
             ) {
-                NewsDetailScreenRoot(
+                FeedDetailScreenRoot(
                     onNavigateBack = { rootNavController.safeNavigateUp(navigationThrottle) },
                     onNavigateToProfile = { userId ->
                         rootNavController.safeNavigate(navigationThrottle, Route.Profile(userId))
                     },
-                    onNavigateToEditArticle = { articleId ->
-                        rootNavController.safeNavigate(navigationThrottle, Route.NewsEdit(articleId))
+                    onNavigateToEditPost = { postId ->
+                        rootNavController.safeNavigate(navigationThrottle, Route.FeedEdit(postId))
                     }
                 )
             }
 
-            composable<Route.NewsEdit>(
+            composable<Route.FeedEdit>(
                 enterTransition = NavTransitions.slideFromRight,
                 exitTransition = NavTransitions.slideOutToLeft,
                 popEnterTransition = NavTransitions.slideFromLeft,
                 popExitTransition = NavTransitions.slideOutToRight
             ) {
-                NewsEditScreenRoot(
+                FeedEditScreenRoot(
                     onNavigateBack = { rootNavController.safeNavigateUp(navigationThrottle) }
                 )
             }

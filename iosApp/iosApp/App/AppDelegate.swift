@@ -23,6 +23,13 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         return true
     }
 
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            return .all
+        }
+        return VideoFullscreenOrientation.shared.isFullscreen ? .allButUpsideDown : .portrait
+    }
+
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         // Hand the APNs token to Firebase so it can issue an FCM token
         Messaging.messaging().apnsToken = deviceToken

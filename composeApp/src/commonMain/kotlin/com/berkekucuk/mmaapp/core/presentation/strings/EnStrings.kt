@@ -203,7 +203,7 @@ val EnStrings = AppStrings(
         editSummaryEn = "Summary (English)",
         deleteTitle = "Delete Post",
         deleteConfirm = "This post and all its comments will be permanently deleted. Are you sure?",
-        viewOnXWithUsername = { username -> "View on X: $username" },
+        viewOnX = "View on X",
         playVideo = "Play video",
     ),
     navRankings = "Rankings",

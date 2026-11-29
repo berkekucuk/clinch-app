@@ -12,6 +12,6 @@ data class FeedStrings(
     val editSummaryEn: String,
     val deleteTitle: String,
     val deleteConfirm: String,
-    val viewOnXWithUsername: (String) -> String,
+    val viewOnX: String,
     val playVideo: String,
 )

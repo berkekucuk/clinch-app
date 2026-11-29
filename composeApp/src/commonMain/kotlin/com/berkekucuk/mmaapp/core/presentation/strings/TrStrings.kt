@@ -203,7 +203,7 @@ val TrStrings = AppStrings(
         editSummaryEn = "Özet (İngilizce)",
         deleteTitle = "Gönderiyi Sil",
         deleteConfirm = "Bu gönderi ve tüm yorumları kalıcı olarak silinecek. Emin misin?",
-        viewOnXWithUsername = { username -> "X'te görüntüle: $username" },
+        viewOnX = "X'te görüntüle",
         playVideo = "Videoyu oynat",
     ),
     navRankings = "Sıralamalar",

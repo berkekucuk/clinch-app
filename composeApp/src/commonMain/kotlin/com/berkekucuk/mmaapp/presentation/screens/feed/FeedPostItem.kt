@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
@@ -35,6 +34,7 @@ import coil3.compose.AsyncImage
 import com.berkekucuk.mmaapp.core.presentation.AppTheme
 import com.berkekucuk.mmaapp.domain.model.FeedMediaType
 import com.berkekucuk.mmaapp.domain.model.FeedPost
+import com.berkekucuk.mmaapp.presentation.components.FeedAuthorAvatar
 import com.berkekucuk.mmaapp.presentation.components.PlayBadge
 import com.berkekucuk.mmaapp.presentation.components.appClickable
 import com.berkekucuk.mmaapp.presentation.components.localizedTitle
@@ -56,7 +56,7 @@ fun FeedPostItem(
                 .appClickable(onClick = onClick)
                 .padding(horizontal = 8.dp, vertical = 12.dp)
         ) {
-            AuthorAvatar(
+            FeedAuthorAvatar(
                 avatarUrl = post.authorAvatarUrl,
                 authorName = post.authorName,
             )
@@ -88,35 +88,6 @@ fun FeedPostItem(
             }
         }
         HorizontalDivider(color = AppTheme.colors.dividerColor, thickness = 0.5.dp)
-    }
-}
-
-@Composable
-private fun AuthorAvatar(
-    avatarUrl: String?,
-    authorName: String,
-) {
-    Box(
-        modifier = Modifier
-            .size(AVATAR_SIZE)
-            .clip(CircleShape)
-            .background(AppTheme.colors.cardHeaderBackground),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = authorName.firstOrNull()?.uppercase().orEmpty(),
-            color = AppTheme.colors.textSecondary,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        if (avatarUrl != null) {
-            AsyncImage(
-                model = avatarUrl,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-        }
     }
 }
 
@@ -204,5 +175,3 @@ private fun CommentCount(count: Int) {
         )
     }
 }
-
-private val AVATAR_SIZE = 40.dp

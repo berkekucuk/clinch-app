@@ -25,7 +25,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -97,6 +96,9 @@ import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.time.Duration.Companion.milliseconds
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.ui.text.style.TextOverflow
+import com.berkekucuk.mmaapp.presentation.components.FeedAuthorAvatar
 
 @Composable
 fun FeedDetailScreenRoot(
@@ -643,25 +645,51 @@ private fun FeedPostContent(
                 lineHeight = 23.sp
             )
 
-            Row(
-                modifier = Modifier
-                    .appClickable(onClick = openTweet)
-                    .padding(vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            PostSource(post = post, onClick = openTweet)
+        }
+    }
+}
+
+@Composable
+private fun PostSource(post: FeedPost, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .appClickable(onClick = onClick)
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        FeedAuthorAvatar(
+            avatarUrl = post.authorAvatarUrl,
+            authorName = post.authorName,
+            size = 36.dp,
+        )
+        Spacer(modifier = Modifier.width(10.dp))
+        Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = AppTheme.strings.feed.viewOnXWithUsername("@${post.authorUsername}"),
-                    color = AppTheme.colors.textSecondary,
-                    fontSize = 13.sp,
+                    text = post.authorName,
+                    color = AppTheme.colors.textPrimary,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                    contentDescription = null,
+                    contentDescription = AppTheme.strings.feed.viewOnX,
                     tint = AppTheme.colors.textSecondary,
-                    modifier = Modifier.size(14.dp)
+                    modifier = Modifier.size(16.dp)
                 )
             }
+            Text(
+                text = "@${post.authorUsername}",
+                color = AppTheme.colors.textSecondary,
+                fontSize = 13.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

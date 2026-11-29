@@ -30,17 +30,17 @@ fun FighterRecordCard(
     ) {
         FighterStatItem(
             value = record.wins.toString(),
-            label = AppTheme.strings.fighterDetailRecordWins,
+            label = AppTheme.strings.fighter.detailRecordWins,
             valueColor = AppTheme.colors.winColor,
         )
         FighterStatItem(
             value = record.losses.toString(),
-            label = AppTheme.strings.fighterDetailRecordLosses,
+            label = AppTheme.strings.fighter.detailRecordLosses,
             valueColor = AppTheme.colors.loseColor,
         )
         FighterStatItem(
             value = record.draws.toString(),
-            label = AppTheme.strings.fighterDetailRecordDraws,
+            label = AppTheme.strings.fighter.detailRecordDraws,
             valueColor = AppTheme.colors.textSecondary,
         )
     }

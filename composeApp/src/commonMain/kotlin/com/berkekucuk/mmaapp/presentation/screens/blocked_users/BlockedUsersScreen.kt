@@ -102,7 +102,7 @@ fun BlockedUsersScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = AppTheme.strings.settingsSectionBlockedUsers,
+                            text = AppTheme.strings.settings.sectionBlockedUsers,
                             fontWeight = FontWeight.Bold,
                             fontSize = 20.sp,
                         )

@@ -41,7 +41,7 @@ fun PredictionSummaryCard(
         ) {
             SummaryStat(
                 value = "${user.correctCount}/${user.decidedCount}",
-                label = AppTheme.strings.profileCorrectPredictions,
+                label = AppTheme.strings.profile.correctPredictions,
                 modifier = Modifier.weight(1f)
             )
             VerticalDivider(
@@ -52,7 +52,7 @@ fun PredictionSummaryCard(
             )
             SummaryStat(
                 value = user.accuracyPercent?.let { AppTheme.strings.percentValue(it) } ?: "—",
-                label = AppTheme.strings.profileAccuracy,
+                label = AppTheme.strings.profile.accuracy,
                 modifier = Modifier.weight(1f)
             )
         }

@@ -198,7 +198,7 @@ fun AlarmScreen(matchup: String, strings: AppStrings, onDismiss: () -> Unit) {
 
             // "FIGHT IS STARTING!" tag
             Text(
-                text = strings.alarmFightTime,
+                text = strings.notification.alarmFightTime,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
                 color = ufcRed,
@@ -324,7 +324,7 @@ fun AlarmScreen(matchup: String, strings: AppStrings, onDismiss: () -> Unit) {
                 )
             ) {
                 Text(
-                    text = strings.alarmDismiss,
+                    text = strings.notification.alarmDismiss,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 3.sp,

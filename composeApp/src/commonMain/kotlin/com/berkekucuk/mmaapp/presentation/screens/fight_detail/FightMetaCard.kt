@@ -29,10 +29,10 @@ fun FightMetaCard(
     data class MetaStat(val value: String, val label: String)
 
     val stats = buildList {
-        if (fight.roundsFormat.isNotBlank()) add(MetaStat(fight.roundsFormat, AppTheme.strings.fightDetailLabelRoundsFormat))
-        if (!fight.roundSummary.isNullOrBlank()) add(MetaStat(fight.roundSummary.trim().replace(Regex("\\s+"), " | "), AppTheme.strings.fightDetailLabelRoundSummary))
-        fight.weightClassLbs?.let { add(MetaStat("$it lbs", AppTheme.strings.fighterDetailLabelWeightClass)) }
-        if (!fight.referee.isNullOrBlank()) add(MetaStat(fight.referee, AppTheme.strings.fightDetailLabelReferee))
+        if (fight.roundsFormat.isNotBlank()) add(MetaStat(fight.roundsFormat, AppTheme.strings.fight.detailLabelRoundsFormat))
+        if (!fight.roundSummary.isNullOrBlank()) add(MetaStat(fight.roundSummary.trim().replace(Regex("\\s+"), " | "), AppTheme.strings.fight.detailLabelRoundSummary))
+        fight.weightClassLbs?.let { add(MetaStat("$it lbs", AppTheme.strings.fighter.detailLabelWeightClass)) }
+        if (!fight.referee.isNullOrBlank()) add(MetaStat(fight.referee, AppTheme.strings.fight.detailLabelReferee))
     }
 
     Row(

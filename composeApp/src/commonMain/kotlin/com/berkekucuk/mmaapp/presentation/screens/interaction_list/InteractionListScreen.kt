@@ -115,9 +115,9 @@ fun InteractionListScreen(
                 TopAppBar(
                     title = {
                         val title = when (state.type) {
-                            "favorite" -> AppTheme.strings.profileFavoriteFighters
-                            "goat" -> AppTheme.strings.profileGoatFighters
-                            "hated" -> AppTheme.strings.profileHatedFighters
+                            "favorite" -> AppTheme.strings.profile.favoriteFighters
+                            "goat" -> AppTheme.strings.profile.goatFighters
+                            "hated" -> AppTheme.strings.profile.hatedFighters
                             else -> ""
                         }
                         Text(
@@ -237,7 +237,7 @@ fun InteractionListScreen(
             onDismissRequest = { onAction(InteractionListUiAction.OnDismissRemove) },
             onConfirmClick = { onAction(InteractionListUiAction.OnConfirmRemove) },
             onDismissClick = { onAction(InteractionListUiAction.OnDismissRemove) },
-            text = AppTheme.strings.profileRemoveFighterConfirm(fighterName),
+            text = AppTheme.strings.profile.removeFighterConfirm(fighterName),
             confirmText = AppTheme.strings.commonRemove,
             dismissText = AppTheme.strings.commonCancel,
         )

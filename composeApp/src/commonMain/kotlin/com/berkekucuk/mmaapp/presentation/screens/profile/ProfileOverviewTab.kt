@@ -46,21 +46,21 @@ fun ProfileOverviewTab(
         ) {
             item {
                 WeightClassCard(
-                    weightClassName = AppTheme.strings.toUpperCase(AppTheme.strings.profileFavoriteFighters),
+                    weightClassName = AppTheme.strings.toUpperCase(AppTheme.strings.profile.favoriteFighters),
                     champion = state.profile?.topFavorite?.toRankedFighter(),
                     onWeightClassClicked = { onInteractionListClicked("favorite") },
                 )
             }
             item {
                 WeightClassCard(
-                    weightClassName = AppTheme.strings.toUpperCase(AppTheme.strings.profileGoatFighters),
+                    weightClassName = AppTheme.strings.toUpperCase(AppTheme.strings.profile.goatFighters),
                     champion = state.profile?.topGoat?.toRankedFighter(),
                     onWeightClassClicked = { onInteractionListClicked("goat") },
                 )
             }
             item {
                 WeightClassCard(
-                    weightClassName = AppTheme.strings.toUpperCase(AppTheme.strings.profileHatedFighters),
+                    weightClassName = AppTheme.strings.toUpperCase(AppTheme.strings.profile.hatedFighters),
                     champion = state.profile?.topHated?.toRankedFighter(),
                     onWeightClassClicked = { onInteractionListClicked("hated") },
                 )
@@ -75,7 +75,7 @@ fun ProfileOverviewTab(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = AppTheme.strings.profileJoinedDate(date),
+                    text = AppTheme.strings.profile.joinedDate(date),
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppTheme.colors.textSecondary
                 )

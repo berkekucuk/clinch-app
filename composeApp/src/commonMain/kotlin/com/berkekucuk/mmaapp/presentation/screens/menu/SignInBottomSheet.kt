@@ -44,7 +44,7 @@ fun SignInBottomSheet(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = AppTheme.strings.menuSignInButton,
+                text = AppTheme.strings.menu.signInButton,
                 color = AppTheme.colors.textPrimary,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
@@ -53,7 +53,7 @@ fun SignInBottomSheet(
 
             if (isIos) {
                 SocialSignInButton(
-                    text = AppTheme.strings.menuSignInWithApple,
+                    text = AppTheme.strings.menu.signInWithApple,
                     icon = Res.drawable.apple_logo,
                     onClick = onStartAppleSignIn,
                     modifier = Modifier.fillMaxWidth()
@@ -61,7 +61,7 @@ fun SignInBottomSheet(
             }
 
             SocialSignInButton(
-                text = AppTheme.strings.menuSignInWithGoogle,
+                text = AppTheme.strings.menu.signInWithGoogle,
                 icon = Res.drawable.ic_google_logo,
                 onClick = onStartGoogleSignIn,
                 modifier = Modifier.fillMaxWidth()

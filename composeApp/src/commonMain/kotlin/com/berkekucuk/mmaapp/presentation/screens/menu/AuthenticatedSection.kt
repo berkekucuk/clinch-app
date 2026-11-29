@@ -69,7 +69,7 @@ fun AuthenticatedSection(
 
         MenuItemRow(
             icon = Icons.Filled.Edit,
-            title = AppTheme.strings.menuProfileSettings,
+            title = AppTheme.strings.menu.profileSettings,
             onClick = onProfileEditClick,
         )
     }

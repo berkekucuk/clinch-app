@@ -79,13 +79,13 @@ fun FightDetailContainer(
     var showDetailedOdds by rememberSaveable { mutableStateOf(false) }
 
     val rows = buildList {
-        add(Triple(redFighterAge, AppTheme.strings.fightDetailLabelAge, blueFighterAge))
+        add(Triple(redFighterAge, AppTheme.strings.fight.detailLabelAge, blueFighterAge))
         add(Triple(
             when (measurementUnit) {
                 MeasurementUnit.METRIC -> redFighter?.height?.metric?.let { AppTheme.strings.heightCm(it.toString()) }
                 MeasurementUnit.IMPERIAL -> redFighter?.height?.imperial?.ifBlank { null }
             },
-            AppTheme.strings.fightDetailLabelHeight,
+            AppTheme.strings.fight.detailLabelHeight,
             when (measurementUnit) {
                 MeasurementUnit.METRIC -> blueFighter?.height?.metric?.let { AppTheme.strings.heightCm(it.toString()) }
                 MeasurementUnit.IMPERIAL -> blueFighter?.height?.imperial?.ifBlank { null }
@@ -96,14 +96,14 @@ fun FightDetailContainer(
                 MeasurementUnit.METRIC -> redFighter?.reach?.metric?.let { AppTheme.strings.heightCm(it.toString()) }
                 MeasurementUnit.IMPERIAL -> redFighter?.reach?.imperial?.ifBlank { null }
             },
-            AppTheme.strings.fightDetailLabelReach,
+            AppTheme.strings.fight.detailLabelReach,
             when (measurementUnit) {
                 MeasurementUnit.METRIC -> blueFighter?.reach?.metric?.let { AppTheme.strings.heightCm(it.toString()) }
                 MeasurementUnit.IMPERIAL -> blueFighter?.reach?.imperial?.ifBlank { null }
             },
         ))
         if (showRecord) {
-            add(Triple(redCorner?.recordAfterFight?.toString(), AppTheme.strings.fightDetailLabelRecord, blueCorner?.recordAfterFight?.toString()))
+            add(Triple(redCorner?.recordAfterFight?.toString(), AppTheme.strings.fight.detailLabelRecord, blueCorner?.recordAfterFight?.toString()))
         }
     }
 
@@ -125,7 +125,7 @@ fun FightDetailContainer(
 
             StatRow(
                 leftValue = odds.moneyline(redFighter?.fighterId)?.formatOdds(oddsFormat) ?: "—",
-                label = AppTheme.strings.fightDetailLabelOdds,
+                label = AppTheme.strings.fight.detailLabelOdds,
                 rightValue = odds.moneyline(blueFighter?.fighterId)?.formatOdds(oddsFormat) ?: "—",
                 isExpanded = if (canExpandOdds) showDetailedOdds else null,
                 onClick = if (canExpandOdds) ({ showDetailedOdds = !showDetailedOdds }) else null,
@@ -140,7 +140,7 @@ fun FightDetailContainer(
                         if (detailedOddsRows.isEmpty()) {
                             RowDivider()
                             Text(
-                                text = AppTheme.strings.fightOddsNotAnnounced,
+                                text = AppTheme.strings.fight.oddsNotAnnounced,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = AppTheme.colors.textSecondary,
                                 textAlign = TextAlign.Center,
@@ -250,7 +250,7 @@ private fun detailedOddsRows(
             val red = odds.oddsFor(redId, method, round)
             val blue = odds.oddsFor(blueId, method, round)
             if (red != null || blue != null) {
-                rows += Triple(red, AppTheme.strings.fightOddsRoundMethod(round, method.label()), blue)
+                rows += Triple(red, AppTheme.strings.fight.oddsRoundMethod(round, method.label()), blue)
             }
         }
     }

@@ -39,7 +39,7 @@ fun UnauthenticatedTopHeader(onSignInClick: () -> Unit) {
         )
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
-                text = AppTheme.strings.menuSignInPrompt,
+                text = AppTheme.strings.menu.signInPrompt,
                 color = AppTheme.colors.textPrimary,
                 fontSize = 15.sp,
                 lineHeight = 22.sp,
@@ -53,7 +53,7 @@ fun UnauthenticatedTopHeader(onSignInClick: () -> Unit) {
                 shape = RoundedCornerShape(24.dp)
             ) {
                 Text(
-                    text = AppTheme.strings.menuSignInButton,
+                    text = AppTheme.strings.menu.signInButton,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 16.sp,
                     modifier = Modifier.padding(horizontal = 8.dp)

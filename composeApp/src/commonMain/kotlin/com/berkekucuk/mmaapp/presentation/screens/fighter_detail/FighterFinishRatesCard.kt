@@ -32,14 +32,14 @@ fun FighterFinishRatesCard(
     ) {
         FighterStatItem(
             value = formatRadarPercent(koTkoRate),
-            label = AppTheme.strings.fighterDetailLabelKoTkoRate,
+            label = AppTheme.strings.fighter.detailLabelKoTkoRate,
             valueColor = AppTheme.colors.textPrimary,
             valueStyle = MaterialTheme.typography.titleMedium,
             labelStyle = MaterialTheme.typography.labelSmall,
         )
         FighterStatItem(
             value = formatRadarPercent(submissionRate),
-            label = AppTheme.strings.fighterDetailLabelSubRate,
+            label = AppTheme.strings.fighter.detailLabelSubRate,
             valueColor = AppTheme.colors.textPrimary,
             valueStyle = MaterialTheme.typography.titleMedium,
             labelStyle = MaterialTheme.typography.labelSmall,

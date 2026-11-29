@@ -95,7 +95,7 @@ fun FinishingStatsCard(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(
-                text = AppTheme.strings.statsFinishesHeader,
+                text = AppTheme.strings.fighter.statsFinishesHeader,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
                 color = AppTheme.colors.textSecondary,
@@ -107,7 +107,7 @@ fun FinishingStatsCard(
                 leftValue = redWinRateText,
                 leftNum = redFighter?.winRate,
                 leftFraction = redWinRateFraction,
-                label = AppTheme.strings.statsWinRate,
+                label = AppTheme.strings.fighter.statsWinRate,
                 rightValue = blueWinRateText,
                 rightNum = blueFighter?.winRate,
                 rightFraction = blueWinRateFraction
@@ -117,7 +117,7 @@ fun FinishingStatsCard(
                 leftValue = redKoRateText,
                 leftNum = redFighter?.koTkoRate,
                 leftFraction = redKoRateFraction,
-                label = AppTheme.strings.statsKoTkoRate,
+                label = AppTheme.strings.fighter.statsKoTkoRate,
                 rightValue = blueKoRateText,
                 rightNum = blueFighter?.koTkoRate,
                 rightFraction = blueKoRateFraction
@@ -127,7 +127,7 @@ fun FinishingStatsCard(
                 leftValue = redSubRateText,
                 leftNum = redFighter?.submissionRate,
                 leftFraction = redSubRateFraction,
-                label = AppTheme.strings.statsSubmissionRate,
+                label = AppTheme.strings.fighter.statsSubmissionRate,
                 rightValue = blueSubRateText,
                 rightNum = blueFighter?.submissionRate,
                 rightFraction = blueSubRateFraction
@@ -173,7 +173,7 @@ fun StrikingStatsCard(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(
-                text = AppTheme.strings.statsStrikingHeader,
+                text = AppTheme.strings.fighter.statsStrikingHeader,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
                 color = AppTheme.colors.textSecondary,
@@ -185,7 +185,7 @@ fun StrikingStatsCard(
                 leftValue = formatRate(redFighter?.slpm),
                 leftNum = redFighter?.slpm,
                 leftFraction = redLandedFraction,
-                label = AppTheme.strings.statsLandedPerMin,
+                label = AppTheme.strings.fighter.statsLandedPerMin,
                 rightValue = formatRate(blueFighter?.slpm),
                 rightNum = blueFighter?.slpm,
                 rightFraction = blueLandedFraction
@@ -195,7 +195,7 @@ fun StrikingStatsCard(
                 leftValue = redStrAccText,
                 leftNum = redFighter?.strAcc,
                 leftFraction = redStrAccFraction,
-                label = AppTheme.strings.statsSignificantStrikes,
+                label = AppTheme.strings.fighter.statsSignificantStrikes,
                 rightValue = blueStrAccText,
                 rightNum = blueFighter?.strAcc,
                 rightFraction = blueStrAccFraction
@@ -205,7 +205,7 @@ fun StrikingStatsCard(
                 leftValue = formatRate(redFighter?.sapm),
                 leftNum = redFighter?.sapm,
                 leftFraction = redAbsorbedFraction,
-                label = AppTheme.strings.statsAbsorbedPerMin,
+                label = AppTheme.strings.fighter.statsAbsorbedPerMin,
                 rightValue = formatRate(blueFighter?.sapm),
                 rightNum = blueFighter?.sapm,
                 rightFraction = blueAbsorbedFraction,
@@ -216,7 +216,7 @@ fun StrikingStatsCard(
                 leftValue = redStrDefText,
                 leftNum = redFighter?.strDef,
                 leftFraction = redStrDefFraction,
-                label = AppTheme.strings.statsDefense,
+                label = AppTheme.strings.fighter.statsDefense,
                 rightValue = blueStrDefText,
                 rightNum = blueFighter?.strDef,
                 rightFraction = blueStrDefFraction
@@ -262,7 +262,7 @@ fun GrapplingStatsCard(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(
-                text = AppTheme.strings.statsGrapplingHeader,
+                text = AppTheme.strings.fighter.statsGrapplingHeader,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
                 color = AppTheme.colors.textSecondary,
@@ -274,7 +274,7 @@ fun GrapplingStatsCard(
                 leftValue = formatRate(redFighter?.tdAvg),
                 leftNum = redFighter?.tdAvg,
                 leftFraction = redTdFraction,
-                label = AppTheme.strings.statsTakedownAvg,
+                label = AppTheme.strings.fighter.statsTakedownAvg,
                 rightValue = formatRate(blueFighter?.tdAvg),
                 rightNum = blueFighter?.tdAvg,
                 rightFraction = blueTdFraction
@@ -284,7 +284,7 @@ fun GrapplingStatsCard(
                 leftValue = redTdAccText,
                 leftNum = redFighter?.tdAcc,
                 leftFraction = redTdAccFraction,
-                label = AppTheme.strings.statsTakedownAccuracy,
+                label = AppTheme.strings.fighter.statsTakedownAccuracy,
                 rightValue = blueTdAccText,
                 rightNum = blueFighter?.tdAcc,
                 rightFraction = blueTdAccFraction
@@ -294,7 +294,7 @@ fun GrapplingStatsCard(
                 leftValue = redTdDefText,
                 leftNum = redFighter?.tdDef,
                 leftFraction = redTdDefFraction,
-                label = AppTheme.strings.statsTakedownDefense,
+                label = AppTheme.strings.fighter.statsTakedownDefense,
                 rightValue = blueTdDefText,
                 rightNum = blueFighter?.tdDef,
                 rightFraction = blueTdDefFraction
@@ -304,7 +304,7 @@ fun GrapplingStatsCard(
                 leftValue = formatRate(redFighter?.subAvg),
                 leftNum = redFighter?.subAvg,
                 leftFraction = redSubFraction,
-                label = AppTheme.strings.statsSubmissionAvg,
+                label = AppTheme.strings.fighter.statsSubmissionAvg,
                 rightValue = formatRate(blueFighter?.subAvg),
                 rightNum = blueFighter?.subAvg,
                 rightFraction = blueSubFraction

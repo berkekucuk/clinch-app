@@ -29,21 +29,21 @@ fun FighterInfoCard(
     weightClassDisplay: String,
 ) {
     val measurementUnit = LocalMeasurementUnit.current
-    val unavailable = AppTheme.strings.fighterDetailValueUnavailable
+    val unavailable = AppTheme.strings.fighter.detailValueUnavailable
     val rows = buildList {
-        add(Pair(AppTheme.strings.fighterDetailLabelWeightClass, weightClassDisplay.ifEmpty { unavailable }))
-        add(Pair(AppTheme.strings.fighterDetailLabelDateOfBirth, formattedDob ?: unavailable))
-        add(Pair(AppTheme.strings.fighterDetailLabelAge, age ?: unavailable))
-        add(Pair(AppTheme.strings.fighterDetailLabelHeight, when (measurementUnit) {
+        add(Pair(AppTheme.strings.fighter.detailLabelWeightClass, weightClassDisplay.ifEmpty { unavailable }))
+        add(Pair(AppTheme.strings.fighter.detailLabelDateOfBirth, formattedDob ?: unavailable))
+        add(Pair(AppTheme.strings.fighter.detailLabelAge, age ?: unavailable))
+        add(Pair(AppTheme.strings.fighter.detailLabelHeight, when (measurementUnit) {
             MeasurementUnit.METRIC -> fighter.height.metric?.let { AppTheme.strings.heightCm(it.toString()) } ?: unavailable
             MeasurementUnit.IMPERIAL -> fighter.height.imperial?.ifBlank { null } ?: unavailable
         }))
-        add(Pair(AppTheme.strings.fighterDetailLabelReach, when (measurementUnit) {
+        add(Pair(AppTheme.strings.fighter.detailLabelReach, when (measurementUnit) {
             MeasurementUnit.METRIC -> fighter.reach.metric?.let { AppTheme.strings.heightCm(it.toString()) } ?: unavailable
             MeasurementUnit.IMPERIAL -> fighter.reach.imperial?.ifBlank { null } ?: unavailable
         }))
-        add(Pair(AppTheme.strings.fighterDetailLabelBorn, fighter.born?.ifBlank { null } ?: unavailable))
-        add(Pair(AppTheme.strings.fighterDetailLabelFightingOutOf, fighter.fightingOutOf?.ifBlank { null } ?: unavailable))
+        add(Pair(AppTheme.strings.fighter.detailLabelBorn, fighter.born?.ifBlank { null } ?: unavailable))
+        add(Pair(AppTheme.strings.fighter.detailLabelFightingOutOf, fighter.fightingOutOf?.ifBlank { null } ?: unavailable))
     }
 
     Column(

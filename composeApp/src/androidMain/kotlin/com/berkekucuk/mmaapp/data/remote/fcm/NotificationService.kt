@@ -44,10 +44,10 @@ class NotificationService(
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            strings.notificationChannelName,
+            strings.notification.channelName,
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = strings.notificationChannelDescription
+            description = strings.notification.channelDescription
             enableLights(true)
             enableVibration(true)
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
@@ -97,7 +97,7 @@ class NotificationService(
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(strings.alarmFightTime)
+            .setContentTitle(strings.notification.alarmFightTime)
             .setContentText(matchup ?: "")
             .setAutoCancel(true)
             .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))
@@ -123,7 +123,7 @@ class NotificationService(
             )
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(strings.alarmFightTime)
+                .setContentTitle(strings.notification.alarmFightTime)
                 .setContentText(matchup ?: "")
                 .setAutoCancel(true)
                 .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))
@@ -143,7 +143,7 @@ class NotificationService(
             )
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(strings.alarmFightTime)
+                .setContentTitle(strings.notification.alarmFightTime)
                 .setContentText(matchup ?: "")
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setCategory(NotificationCompat.CATEGORY_ALARM)

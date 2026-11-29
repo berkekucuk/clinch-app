@@ -27,8 +27,8 @@ fun CommentDeleteDialog(
     AppAlertDialog(
         onDismissRequest = onDismiss,
         onConfirmClick = onConfirm,
-        title = AppTheme.strings.commentDeleteTitle,
-        text = AppTheme.strings.commentDeleteConfirm,
+        title = AppTheme.strings.comment.deleteTitle,
+        text = AppTheme.strings.comment.deleteConfirm,
         confirmText = AppTheme.strings.dialogAccept,
         dismissText = AppTheme.strings.commonCancel,
         isDestructive = true

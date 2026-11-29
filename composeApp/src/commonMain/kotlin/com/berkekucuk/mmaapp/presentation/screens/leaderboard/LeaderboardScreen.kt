@@ -134,7 +134,7 @@ fun LeaderboardScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = AppTheme.strings.menuItemLeaderboard,
+                            text = AppTheme.strings.menu.itemLeaderboard,
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.titleLarge,
                         )

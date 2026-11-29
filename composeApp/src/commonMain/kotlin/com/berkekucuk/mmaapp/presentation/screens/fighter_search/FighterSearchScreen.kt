@@ -121,7 +121,7 @@ fun FighterSearchScreen(
                                 Box {
                                     if (state.query.isEmpty()) {
                                         Text(
-                                            text = AppTheme.strings.fighterSearchPlaceholder,
+                                            text = AppTheme.strings.fighter.searchPlaceholder,
                                             color = AppTheme.colors.textSecondary,
                                             fontSize = 18.sp,
                                         )
@@ -181,7 +181,7 @@ fun FighterSearchScreen(
                 }
                 state.query.length >= 2 -> {
                     ErrorBox(
-                        message = AppTheme.strings.fighterSearchEmpty,
+                        message = AppTheme.strings.fighter.searchEmpty,
                         modifier = Modifier
                             .align(Alignment.TopCenter)
                             .padding(horizontal = 16.dp, vertical = 12.dp)

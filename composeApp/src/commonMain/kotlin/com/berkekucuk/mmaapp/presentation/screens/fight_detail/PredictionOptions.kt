@@ -62,24 +62,24 @@ fun PredictionDetailSelector(
     }
 
     val methodOptions = buildList {
-        add(PickOption(AppTheme.strings.predictionAnyOption, fight.pickOdds(fighterId, null, null), selectedMethod == null) { onMethodSelected(null) })
+        add(PickOption(AppTheme.strings.prediction.anyOption, fight.pickOdds(fighterId, null, null), selectedMethod == null) { onMethodSelected(null) })
         methods.forEach { method ->
             add(PickOption(method.label(), fight.pickOdds(fighterId, method, null), selectedMethod == method) { onMethodSelected(method) })
         }
     }
 
     Column(modifier = modifier) {
-        OptionLabel(AppTheme.strings.predictionMethodLabel)
+        OptionLabel(AppTheme.strings.prediction.methodLabel)
         OptionGrid(methodOptions)
 
         if (rounds.isNotEmpty() && selectedMethod != null) {
             val roundOptions = buildList {
-                add(PickOption(AppTheme.strings.predictionAnyOption, fight.pickOdds(fighterId, selectedMethod, null), selectedRound == null) { onRoundSelected(null) })
+                add(PickOption(AppTheme.strings.prediction.anyOption, fight.pickOdds(fighterId, selectedMethod, null), selectedRound == null) { onRoundSelected(null) })
                 rounds.forEach { round ->
-                    add(PickOption(AppTheme.strings.fightOddsRound(round), fight.pickOdds(fighterId, selectedMethod, round), selectedRound == round) { onRoundSelected(round) })
+                    add(PickOption(AppTheme.strings.fight.oddsRound(round), fight.pickOdds(fighterId, selectedMethod, round), selectedRound == round) { onRoundSelected(round) })
                 }
             }
-            OptionLabel(AppTheme.strings.predictionRoundLabel, modifier = Modifier.padding(top = 12.dp))
+            OptionLabel(AppTheme.strings.prediction.roundLabel, modifier = Modifier.padding(top = 12.dp))
             OptionGrid(roundOptions)
         }
     }

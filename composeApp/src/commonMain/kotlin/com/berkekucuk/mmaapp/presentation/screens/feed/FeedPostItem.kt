@@ -64,7 +64,6 @@ fun FeedPostItem(
             Column(modifier = Modifier.weight(1f)) {
                 AuthorLine(
                     authorName = post.authorName,
-                    authorUsername = post.authorUsername,
                     timeText = timeText,
                 )
                 Spacer(Modifier.height(2.dp))
@@ -94,30 +93,32 @@ fun FeedPostItem(
 @Composable
 private fun AuthorLine(
     authorName: String,
-    authorUsername: String,
     timeText: String,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = authorName,
-            color = AppTheme.colors.textPrimary,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false)
-        )
-        Text(
-            text = " @$authorUsername · $timeText",
-            color = AppTheme.colors.textSecondary,
-            fontSize = 14.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
-        )
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = authorName,
+                color = AppTheme.colors.textPrimary,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
+            )
+            Text(
+                text = " · $timeText",
+                color = AppTheme.colors.textSecondary,
+                fontSize = 14.sp,
+                maxLines = 1,
+            )
+        }
         Icon(
             imageVector = vectorResource(Res.drawable.ic_x_logo),
             contentDescription = "X",

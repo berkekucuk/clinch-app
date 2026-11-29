@@ -16,10 +16,10 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun PrivacyPolicyText(modifier: Modifier = Modifier) {
 
-    val termsText = AppTheme.strings.menuSignInTerms
+    val termsText = AppTheme.strings.menu.signInTerms
     val links = listOf(
-        AppTheme.strings.menuSignInTermsOfService to AppTheme.strings.termsOfServiceUrl,
-        AppTheme.strings.menuSignInPrivacyPolicy to AppTheme.strings.privacyPolicyUrl
+        AppTheme.strings.menu.signInTermsOfService to AppTheme.strings.termsOfServiceUrl,
+        AppTheme.strings.menu.signInPrivacyPolicy to AppTheme.strings.privacyPolicyUrl
     )
         .map { (label, url) -> Triple(termsText.indexOf(label), label, url) }
         .filter { (startIndex, _, _) -> startIndex >= 0 }

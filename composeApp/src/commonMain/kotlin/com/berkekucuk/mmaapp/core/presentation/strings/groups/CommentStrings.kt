@@ -1,0 +1,27 @@
+package com.berkekucuk.mmaapp.core.presentation.strings.groups
+
+data class CommentStrings(
+    val commentsTitle: String,
+    val commentsEmpty: String,
+    val reply: String,
+    val replyingTo: (String) -> String,
+    val viewReplies: (Int) -> String,
+    val hideReplies: String,
+    val inputPlaceholder: String,
+    val loginRequired: String,
+    val deleteTitle: String,
+    val deleteConfirm: String,
+    val reported: String,
+    val ban: String,
+    val unban: String,
+    val banTitle: String,
+    val unbanTitle: String,
+    val banConfirm: String,
+    val unbanConfirm: String,
+    val userBanned: String,
+    val userUnbanned: String,
+    val justNow: String,
+    val minutesAgo: (Int) -> String,
+    val hoursAgo: (Int) -> String,
+    val daysAgo: (Int) -> String,
+)

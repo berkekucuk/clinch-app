@@ -99,7 +99,7 @@ fun EventCommentsScreen(
     val keyboardController = LocalSoftwareKeyboardController.current
 
     // UI Data & Definitions
-    val message = AppTheme.strings.mapError(state.error) ?: AppTheme.strings.commentReported.takeIf { state.isReportSent }
+    val message = AppTheme.strings.mapError(state.error) ?: AppTheme.strings.comment.reported.takeIf { state.isReportSent }
     val shouldLoadMore by remember {
         derivedStateOf {
             val layoutInfo = listState.layoutInfo
@@ -164,7 +164,7 @@ fun EventCommentsScreen(
                     title = {
                         Column(verticalArrangement = Arrangement.Center) {
                             Text(
-                                text = AppTheme.strings.commentsTitle,
+                                text = AppTheme.strings.comment.commentsTitle,
                                 maxLines = 1,
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
@@ -236,7 +236,7 @@ fun EventCommentsScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = AppTheme.strings.commentsEmpty,
+                            text = AppTheme.strings.comment.commentsEmpty,
                             color = AppTheme.colors.textSecondary,
                             fontSize = 16.sp,
                             textAlign = TextAlign.Center,
@@ -263,10 +263,10 @@ fun EventCommentsScreen(
                         } else null,
                         timeText = comment.createdAt.toRelativeTime(
                             now = now,
-                            justNow = AppTheme.strings.commentJustNow,
-                            minutesAgo = AppTheme.strings.commentMinutesAgo,
-                            hoursAgo = AppTheme.strings.commentHoursAgo,
-                            daysAgo = AppTheme.strings.commentDaysAgo,
+                            justNow = AppTheme.strings.comment.justNow,
+                            minutesAgo = AppTheme.strings.comment.minutesAgo,
+                            hoursAgo = AppTheme.strings.comment.hoursAgo,
+                            daysAgo = AppTheme.strings.comment.daysAgo,
                             months = dateStrings.months,
                         ),
                         canReport = state.currentUserId != null && comment.userId != state.currentUserId,

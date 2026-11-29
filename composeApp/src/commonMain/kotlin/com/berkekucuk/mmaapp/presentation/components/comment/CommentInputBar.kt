@@ -55,7 +55,7 @@ fun CommentInputBar(
     ) {
         if (!isAuthenticated) {
             Text(
-                text = AppTheme.strings.commentLoginRequired,
+                text = AppTheme.strings.comment.loginRequired,
                 color = AppTheme.colors.textSecondary,
                 fontSize = 14.sp,
                 textAlign = TextAlign.Center,
@@ -74,7 +74,7 @@ fun CommentInputBar(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = AppTheme.strings.commentReplyingTo(replyingToUsername),
+                    text = AppTheme.strings.comment.replyingTo(replyingToUsername),
                     color = AppTheme.colors.textSecondary,
                     fontSize = 13.sp,
                     maxLines = 1,
@@ -104,7 +104,7 @@ fun CommentInputBar(
             OutlinedTextField(
                 value = input,
                 onValueChange = onInputChanged,
-                placeholder = { Text(AppTheme.strings.commentInputPlaceholder, fontSize = 14.sp) },
+                placeholder = { Text(AppTheme.strings.comment.inputPlaceholder, fontSize = 14.sp) },
                 textStyle = TextStyle(fontSize = 14.sp),
                 maxLines = 4,
                 shape = RoundedCornerShape(20.dp),

@@ -1,7 +1,7 @@
 package com.berkekucuk.mmaapp.presentation.screens.fight_detail
 
 import com.berkekucuk.mmaapp.presentation.components.BulletList
-import com.berkekucuk.mmaapp.core.presentation.toDecimalOdds
+import com.berkekucuk.mmaapp.core.presentation.preferences.toDecimalOdds
 import com.berkekucuk.mmaapp.core.utils.predictionPoints
 import com.berkekucuk.mmaapp.core.presentation.AppTheme
 import androidx.compose.foundation.background
@@ -341,20 +341,20 @@ fun FightDetailScreen(
             AppAlertDialog(
                 onDismissRequest = { onAction(FightDetailUiAction.OnDismissNotificationDialog) },
                 onConfirmClick = { onAction(FightDetailUiAction.OnSubmitNotificationClicked(selectedNotificationIsAlarm.value)) },
-                title = AppTheme.strings.notificationTypeTitle,
+                title = AppTheme.strings.notification.typeTitle,
                 confirmText = AppTheme.strings.dialogAccept,
                 dismissText = AppTheme.strings.dialogCancel,
                 isConfirmLoading = state.isSubmittingNotification,
                 content = {
                     Column(modifier = Modifier.selectableGroup()) {
                         Text(
-                            text = AppTheme.strings.notificationTypeMessage,
+                            text = AppTheme.strings.notification.typeMessage,
                             color = AppTheme.colors.textSecondary,
                             modifier = Modifier.padding(bottom = 16.dp)
                         )
                         val options = listOf(
-                            false to AppTheme.strings.notificationTypeRegular,
-                            true to AppTheme.strings.notificationTypeAlarm
+                            false to AppTheme.strings.notification.typeRegular,
+                            true to AppTheme.strings.notification.typeAlarm
                         )
                         options.forEach { (isAlarm, label) ->
                             val selected = (selectedNotificationIsAlarm.value == isAlarm)
@@ -402,11 +402,11 @@ fun FightDetailScreen(
                 onDismissRequest = { onAction(FightDetailUiAction.OnDismissNotificationDialog) },
                 onConfirmClick = { onAction(FightDetailUiAction.OnSubmitNotificationClicked(selectedNotificationIsAlarm.value)) },
                 title = if (state.isNotificationEnabled) {
-                    AppTheme.strings.fightReminderRemoveDialogTitle
+                    AppTheme.strings.fight.reminderRemoveDialogTitle
                 } else {
-                    AppTheme.strings.fightReminderDialogTitle
+                    AppTheme.strings.fight.reminderDialogTitle
                 },
-                text = if (!state.isNotificationEnabled) AppTheme.strings.fightReminderDialogMessage else null,
+                text = if (!state.isNotificationEnabled) AppTheme.strings.fight.reminderDialogMessage else null,
                 confirmText = AppTheme.strings.dialogAccept,
                 dismissText = AppTheme.strings.dialogCancel,
                 isConfirmLoading = state.isSubmittingNotification
@@ -418,8 +418,8 @@ fun FightDetailScreen(
         AppAlertDialog(
             onDismissRequest = { onAction(FightDetailUiAction.OnDismissNotificationSettingsDialog) },
             onConfirmClick = { onAction(FightDetailUiAction.OnOpenNotificationSettingsClicked) },
-            title = AppTheme.strings.notificationPermissionSettingsTitle,
-            text = AppTheme.strings.notificationPermissionSettingsMessage,
+            title = AppTheme.strings.notification.permissionSettingsTitle,
+            text = AppTheme.strings.notification.permissionSettingsMessage,
             confirmText = AppTheme.strings.dialogAccept,
             dismissText = AppTheme.strings.dialogCancel
         )
@@ -429,8 +429,8 @@ fun FightDetailScreen(
         AppAlertDialog(
             onDismissRequest = { onAction(FightDetailUiAction.OnDismissFullScreenIntentSettingsDialog) },
             onConfirmClick = { onAction(FightDetailUiAction.OnOpenFullScreenIntentSettingsClicked) },
-            title = AppTheme.strings.fullScreenIntentSettingsTitle,
-            text = AppTheme.strings.fullScreenIntentSettingsMessage,
+            title = AppTheme.strings.notification.fullScreenIntentSettingsTitle,
+            text = AppTheme.strings.notification.fullScreenIntentSettingsMessage,
             confirmText = AppTheme.strings.dialogAccept,
             dismissText = AppTheme.strings.dialogCancel
         )
@@ -440,14 +440,14 @@ fun FightDetailScreen(
         AppAlertDialog(
             onDismissRequest = { onAction(FightDetailUiAction.OnDismissPredictionDialog) },
             onConfirmClick = onPredictionConfirmed,
-            title = AppTheme.strings.predictionConfirmTitle,
+            title = AppTheme.strings.prediction.confirmTitle,
             confirmText = AppTheme.strings.dialogAccept,
             dismissText = AppTheme.strings.dialogCancel,
             isConfirmLoading = state.isSubmittingPrediction,
             content = {
                 Column {
                     Text(
-                        text = AppTheme.strings.predictionConfirmMessage(pendingPredictionFighterName),
+                        text = AppTheme.strings.prediction.confirmMessage(pendingPredictionFighterName),
                         color = AppTheme.colors.textSecondary,
                     )
                     val pendingFighterId = state.pendingPredictionFighterId
@@ -465,9 +465,9 @@ fun FightDetailScreen(
                     if (pendingPredictionOdds != null) {
                         BulletList(
                             items = listOf(
-                                AppTheme.strings.predictionPotentialPoints(predictionPoints(pendingPredictionOdds)),
-                                AppTheme.strings.predictionPointsFormula(pendingPredictionOdds.toDecimalOdds()),
-                                AppTheme.strings.predictionNoPointLoss,
+                                AppTheme.strings.prediction.potentialPoints(predictionPoints(pendingPredictionOdds)),
+                                AppTheme.strings.prediction.pointsFormula(pendingPredictionOdds.toDecimalOdds()),
+                                AppTheme.strings.prediction.noPointLoss,
                             ),
                             modifier = Modifier.padding(top = 12.dp)
                         )

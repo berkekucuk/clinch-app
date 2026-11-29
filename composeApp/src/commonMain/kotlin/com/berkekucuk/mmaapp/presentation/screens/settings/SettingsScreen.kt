@@ -16,13 +16,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.berkekucuk.mmaapp.core.presentation.AppLanguage
-import com.berkekucuk.mmaapp.core.presentation.LocalMeasurementUnit
-import com.berkekucuk.mmaapp.core.presentation.LocalOddsFormat
-import com.berkekucuk.mmaapp.core.presentation.LocalThemeMode
-import com.berkekucuk.mmaapp.core.presentation.MeasurementUnit
-import com.berkekucuk.mmaapp.core.presentation.OddsFormat
-import com.berkekucuk.mmaapp.core.presentation.ThemeMode
+import com.berkekucuk.mmaapp.core.presentation.preferences.AppLanguage
+import com.berkekucuk.mmaapp.core.presentation.preferences.LocalMeasurementUnit
+import com.berkekucuk.mmaapp.core.presentation.preferences.LocalOddsFormat
+import com.berkekucuk.mmaapp.core.presentation.preferences.LocalThemeMode
+import com.berkekucuk.mmaapp.core.presentation.preferences.MeasurementUnit
+import com.berkekucuk.mmaapp.core.presentation.preferences.OddsFormat
+import com.berkekucuk.mmaapp.core.presentation.preferences.ThemeMode
 import com.berkekucuk.mmaapp.core.storage.NotificationStorage
 import com.berkekucuk.mmaapp.core.utils.OnResumeEffect
 import org.koin.compose.koinInject
@@ -100,7 +100,7 @@ fun SettingsScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = AppTheme.strings.settingsTitle,
+                            text = AppTheme.strings.settings.title,
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.titleLarge
                         )
@@ -133,17 +133,17 @@ fun SettingsScreen(
         ) {
             SettingsCard(
                 icon = Icons.Default.DarkMode,
-                title = AppTheme.strings.settingsSectionTheme,
+                title = AppTheme.strings.settings.sectionTheme,
                 subtitle = when (currentThemeMode) {
-                    ThemeMode.LIGHT -> AppTheme.strings.settingsThemeLight
-                    ThemeMode.DARK -> AppTheme.strings.settingsThemeDark
+                    ThemeMode.LIGHT -> AppTheme.strings.settings.themeLight
+                    ThemeMode.DARK -> AppTheme.strings.settings.themeDark
                 },
                 onClick = { activeDialog = SettingsDialogType.THEME }
             )
 
             SettingsCard(
                 icon = Icons.Default.Language,
-                title = AppTheme.strings.settingsSectionLanguage,
+                title = AppTheme.strings.settings.sectionLanguage,
                 subtitle = when (currentLanguage) {
                     AppLanguage.EN -> "English"
                     AppLanguage.TR -> "Türkçe"
@@ -153,7 +153,7 @@ fun SettingsScreen(
 
             SettingsCard(
                 icon = Icons.Default.AttachMoney,
-                title = AppTheme.strings.settingsSectionOdds,
+                title = AppTheme.strings.settings.sectionOdds,
                 subtitle = when (currentOddsFormat) {
                     OddsFormat.DECIMAL -> "Decimal"
                     OddsFormat.AMERICAN -> "American"
@@ -163,7 +163,7 @@ fun SettingsScreen(
 
             SettingsCard(
                 icon = Icons.Default.Straighten,
-                title = AppTheme.strings.settingsSectionMeasurements,
+                title = AppTheme.strings.settings.sectionMeasurements,
                 subtitle = when (currentMeasurementUnit) {
                     MeasurementUnit.METRIC -> "Metric (cm)"
                     MeasurementUnit.IMPERIAL -> "Imperial (ft/in)"
@@ -173,16 +173,16 @@ fun SettingsScreen(
 
             SettingsCard(
                 icon = if (notificationsEnabled) Icons.Default.Notifications else Icons.Default.NotificationsOff,
-                title = AppTheme.strings.menuItemNotifications,
-                subtitle = if (notificationsEnabled) AppTheme.strings.menuNotificationsEnabled else AppTheme.strings.menuNotificationsDisabled,
+                title = AppTheme.strings.menu.itemNotifications,
+                subtitle = if (notificationsEnabled) AppTheme.strings.menu.notificationsEnabled else AppTheme.strings.menu.notificationsDisabled,
                 onClick = { notificationStorage.openNotificationSettings() }
             )
 
             if (state.authState is AuthState.Authenticated) {
                 SettingsCard(
                     icon = Icons.Default.Block,
-                    title = AppTheme.strings.settingsSectionBlockedUsers,
-                    subtitle = AppTheme.strings.settingsSectionBlockedUsersSub,
+                    title = AppTheme.strings.settings.sectionBlockedUsers,
+                    subtitle = AppTheme.strings.settings.sectionBlockedUsersSub,
                     onClick = onBlockedUsersClick
                 )
             }
@@ -204,10 +204,10 @@ fun SettingsScreen(
             ) {
                 Text(
                     text = when (activeDialog) {
-                        SettingsDialogType.THEME -> AppTheme.strings.settingsSectionTheme
-                        SettingsDialogType.LANGUAGE -> AppTheme.strings.settingsSectionLanguage
-                        SettingsDialogType.ODDS -> AppTheme.strings.settingsSectionOdds
-                        SettingsDialogType.MEASUREMENT -> AppTheme.strings.settingsSectionMeasurements
+                        SettingsDialogType.THEME -> AppTheme.strings.settings.sectionTheme
+                        SettingsDialogType.LANGUAGE -> AppTheme.strings.settings.sectionLanguage
+                        SettingsDialogType.ODDS -> AppTheme.strings.settings.sectionOdds
+                        SettingsDialogType.MEASUREMENT -> AppTheme.strings.settings.sectionMeasurements
                         else -> ""
                     },
                     color = AppTheme.colors.textPrimary,
@@ -219,7 +219,7 @@ fun SettingsScreen(
                 when (activeDialog) {
                     SettingsDialogType.THEME -> {
                         SettingsBottomSheetOption(
-                            text = AppTheme.strings.settingsThemeLight,
+                            text = AppTheme.strings.settings.themeLight,
                             isSelected = currentThemeMode == ThemeMode.LIGHT,
                             onClick = {
                                 onThemeModeChange(ThemeMode.LIGHT)
@@ -227,7 +227,7 @@ fun SettingsScreen(
                             }
                         )
                         SettingsBottomSheetOption(
-                            text = AppTheme.strings.settingsThemeDark,
+                            text = AppTheme.strings.settings.themeDark,
                             isSelected = currentThemeMode == ThemeMode.DARK,
                             onClick = {
                                 onThemeModeChange(ThemeMode.DARK)

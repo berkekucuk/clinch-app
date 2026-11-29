@@ -152,7 +152,7 @@ fun CommentItem(
             )
             if (onReplyClick != null) {
                 Text(
-                    text = AppTheme.strings.commentReply,
+                    text = AppTheme.strings.comment.reply,
                     color = AppTheme.colors.textSecondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,

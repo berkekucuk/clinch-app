@@ -49,7 +49,7 @@ fun PredictionBoard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = AppTheme.strings.predictionQuestionTitle,
+                    text = AppTheme.strings.prediction.questionTitle,
                     style = MaterialTheme.typography.titleSmall,
                     color = AppTheme.colors.textPrimary,
                     fontWeight = FontWeight.Bold

@@ -111,11 +111,11 @@ fun ProfileScreen(
     val navBarBottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     // UI Data & Definitions
-    val tabs = listOf(AppTheme.strings.profileTabOverview, AppTheme.strings.profileTabPredictions)
+    val tabs = listOf(AppTheme.strings.profile.tabOverview, AppTheme.strings.profile.tabPredictions)
     val pagerState = rememberPagerState(pageCount = { tabs.size })
     val message = AppTheme.strings.mapError(state.error) ?: when (state.successMessage) {
-        ProfileSuccessMessage.USER_BANNED -> AppTheme.strings.commentUserBanned
-        ProfileSuccessMessage.USER_UNBANNED -> AppTheme.strings.commentUserUnbanned
+        ProfileSuccessMessage.USER_BANNED -> AppTheme.strings.comment.userBanned
+        ProfileSuccessMessage.USER_UNBANNED -> AppTheme.strings.comment.userUnbanned
         null -> null
     }
 
@@ -246,11 +246,11 @@ fun ProfileScreen(
 
                                     if (state.canModerate) {
                                         DropdownMenuItem(
-                                            text = { Text(AppTheme.strings.commentBan, color = AppTheme.colors.textPrimary) },
+                                            text = { Text(AppTheme.strings.comment.ban, color = AppTheme.colors.textPrimary) },
                                             leadingIcon = {
                                                 Icon(
                                                     imageVector = Icons.Default.SpeakerNotesOff,
-                                                    contentDescription = AppTheme.strings.commentBan,
+                                                    contentDescription = AppTheme.strings.comment.ban,
                                                     tint = AppTheme.colors.textPrimary
                                                 )
                                             },
@@ -261,11 +261,11 @@ fun ProfileScreen(
                                         )
 
                                         DropdownMenuItem(
-                                            text = { Text(AppTheme.strings.commentUnban, color = AppTheme.colors.textPrimary) },
+                                            text = { Text(AppTheme.strings.comment.unban, color = AppTheme.colors.textPrimary) },
                                             leadingIcon = {
                                                 Icon(
                                                     imageVector = Icons.Default.LockOpen,
-                                                    contentDescription = AppTheme.strings.commentUnban,
+                                                    contentDescription = AppTheme.strings.comment.unban,
                                                     tint = AppTheme.colors.textPrimary
                                                 )
                                             },
@@ -351,9 +351,9 @@ fun ProfileScreen(
         AppAlertDialog(
             onDismissRequest = { onAction(ProfileUiAction.OnDismissBanDialog) },
             onConfirmClick = { onAction(ProfileUiAction.OnConfirmBan) },
-            title = if (isBan) AppTheme.strings.commentBanTitle else AppTheme.strings.commentUnbanTitle,
-            text = if (isBan) AppTheme.strings.commentBanConfirm else AppTheme.strings.commentUnbanConfirm,
-            confirmText = if (isBan) AppTheme.strings.commentBan else AppTheme.strings.commonRemove,
+            title = if (isBan) AppTheme.strings.comment.banTitle else AppTheme.strings.comment.unbanTitle,
+            text = if (isBan) AppTheme.strings.comment.banConfirm else AppTheme.strings.comment.unbanConfirm,
+            confirmText = if (isBan) AppTheme.strings.comment.ban else AppTheme.strings.commonRemove,
             dismissText = AppTheme.strings.commonCancel,
             isConfirmLoading = state.isSubmittingBan,
             isDestructive = isBan

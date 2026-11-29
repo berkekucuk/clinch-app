@@ -164,7 +164,7 @@ private fun CommentCount(count: Int) {
     ) {
         Icon(
             imageVector = Icons.Outlined.ChatBubbleOutline,
-            contentDescription = AppTheme.strings.commentsTitle,
+            contentDescription = AppTheme.strings.comment.commentsTitle,
             tint = AppTheme.colors.textSecondary,
             modifier = Modifier.size(16.dp)
         )

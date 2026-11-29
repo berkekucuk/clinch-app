@@ -166,10 +166,10 @@ fun FeedScreen(
                         post = post,
                         timeText = post.publishedAt.toRelativeTime(
                             now = now,
-                            justNow = AppTheme.strings.commentJustNow,
-                            minutesAgo = AppTheme.strings.commentMinutesAgo,
-                            hoursAgo = AppTheme.strings.commentHoursAgo,
-                            daysAgo = AppTheme.strings.commentDaysAgo,
+                            justNow = AppTheme.strings.comment.justNow,
+                            minutesAgo = AppTheme.strings.comment.minutesAgo,
+                            hoursAgo = AppTheme.strings.comment.hoursAgo,
+                            daysAgo = AppTheme.strings.comment.daysAgo,
                             months = dateStrings.months,
                         ),
                         onClick = { onAction(FeedUiAction.OnPostClicked(post.id)) }

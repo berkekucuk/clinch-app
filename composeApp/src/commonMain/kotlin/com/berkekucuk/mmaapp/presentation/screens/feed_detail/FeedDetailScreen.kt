@@ -143,7 +143,7 @@ fun FeedDetailScreen(
     val keyboardController = LocalSoftwareKeyboardController.current
 
     // UI Data & Definitions
-    val message = AppTheme.strings.mapError(state.error) ?: AppTheme.strings.commentReported.takeIf { state.isReportSent }
+    val message = AppTheme.strings.mapError(state.error) ?: AppTheme.strings.comment.reported.takeIf { state.isReportSent }
     val shouldLoadMore by remember {
         derivedStateOf {
             val layoutInfo = listState.layoutInfo
@@ -286,7 +286,7 @@ fun FeedDetailScreen(
                 } else if (state.comments.isEmpty() && !state.commentsLoadFailed) {
                     item(contentType = "CommentsEmpty") {
                         Text(
-                            text = AppTheme.strings.commentsEmpty,
+                            text = AppTheme.strings.comment.commentsEmpty,
                             color = AppTheme.colors.textSecondary,
                             fontSize = 14.sp,
                             textAlign = TextAlign.Center,
@@ -487,10 +487,10 @@ private fun FeedCommentItem(
         },
         timeText = comment.createdAt.toRelativeTime(
             now = now,
-            justNow = AppTheme.strings.commentJustNow,
-            minutesAgo = AppTheme.strings.commentMinutesAgo,
-            hoursAgo = AppTheme.strings.commentHoursAgo,
-            daysAgo = AppTheme.strings.commentDaysAgo,
+            justNow = AppTheme.strings.comment.justNow,
+            minutesAgo = AppTheme.strings.comment.minutesAgo,
+            hoursAgo = AppTheme.strings.comment.hoursAgo,
+            daysAgo = AppTheme.strings.comment.daysAgo,
             months = months,
         ),
         canReport = state.currentUserId != null && comment.userId != state.currentUserId,
@@ -527,7 +527,7 @@ private fun RepliesToggle(
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
-            text = if (isExpanded) AppTheme.strings.commentHideReplies else AppTheme.strings.commentViewReplies(replyCount),
+            text = if (isExpanded) AppTheme.strings.comment.hideReplies else AppTheme.strings.comment.viewReplies(replyCount),
             color = AppTheme.colors.textSecondary,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
@@ -543,7 +543,7 @@ private fun CommentsHeader() {
     Column(modifier = Modifier.fillMaxWidth()) {
         HorizontalDivider(color = AppTheme.colors.dividerColor, thickness = 0.8.dp)
         Text(
-            text = AppTheme.strings.commentsTitle,
+            text = AppTheme.strings.comment.commentsTitle,
             color = AppTheme.colors.textPrimary,
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold,

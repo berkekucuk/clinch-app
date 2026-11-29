@@ -58,11 +58,11 @@ fun FightHistoryRow(
     }
 
     val resultLetter = when (result) {
-        Result.WIN -> AppTheme.strings.fighterDetailResultWin
-        Result.LOSS -> AppTheme.strings.fighterDetailResultLoss
-        Result.DRAW -> AppTheme.strings.fighterDetailResultDraw
-        Result.NO_CONTEST -> AppTheme.strings.fighterDetailResultNoContest
-        else -> AppTheme.strings.fighterDetailResultPending
+        Result.WIN -> AppTheme.strings.fighter.detailResultWin
+        Result.LOSS -> AppTheme.strings.fighter.detailResultLoss
+        Result.DRAW -> AppTheme.strings.fighter.detailResultDraw
+        Result.NO_CONTEST -> AppTheme.strings.fighter.detailResultNoContest
+        else -> AppTheme.strings.fighter.detailResultPending
     }
 
     val methodAbbr = abbreviateMethod(fight.methodType)

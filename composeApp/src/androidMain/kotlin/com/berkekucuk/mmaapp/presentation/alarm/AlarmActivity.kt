@@ -35,10 +35,10 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.berkekucuk.mmaapp.R
-import com.berkekucuk.mmaapp.core.presentation.AppLanguage
+import com.berkekucuk.mmaapp.core.presentation.preferences.AppLanguage
 import com.berkekucuk.mmaapp.core.presentation.strings.AppStrings
-import com.berkekucuk.mmaapp.core.presentation.strings.EnStrings
-import com.berkekucuk.mmaapp.core.presentation.strings.TrStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.locales.EnStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.locales.TrStrings
 import com.berkekucuk.mmaapp.core.storage.LanguageStorage
 import com.berkekucuk.mmaapp.core.presentation.colors.DarkColors
 import org.koin.android.ext.android.inject
@@ -198,7 +198,7 @@ fun AlarmScreen(matchup: String, strings: AppStrings, onDismiss: () -> Unit) {
 
             // "FIGHT IS STARTING!" tag
             Text(
-                text = strings.alarmFightTime,
+                text = strings.notification.alarmFightTime,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
                 color = ufcRed,
@@ -324,7 +324,7 @@ fun AlarmScreen(matchup: String, strings: AppStrings, onDismiss: () -> Unit) {
                 )
             ) {
                 Text(
-                    text = strings.alarmDismiss,
+                    text = strings.notification.alarmDismiss,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 3.sp,

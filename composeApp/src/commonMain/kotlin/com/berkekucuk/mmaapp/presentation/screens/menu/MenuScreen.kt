@@ -143,7 +143,7 @@ fun MenuScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = AppTheme.strings.menuTitle,
+                        text = AppTheme.strings.menu.title,
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.titleLarge
                     )
@@ -153,7 +153,7 @@ fun MenuScreen(
                         IconButton(onClick = { showSignOutDialog.value = true }) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Logout,
-                                contentDescription = AppTheme.strings.profileSignOut,
+                                contentDescription = AppTheme.strings.profile.signOut,
                                 tint = AppTheme.colors.loseColor
                             )
                         }
@@ -200,13 +200,13 @@ fun MenuScreen(
             }
             MenuItemRow(
                 icon = Icons.Filled.RateReview,
-                title = AppTheme.strings.menuItemRateApp,
+                title = AppTheme.strings.menu.itemRateApp,
                 onClick = { openStoreReview() }
             )
             HorizontalDivider(color = AppTheme.colors.dividerColor)
             MenuItemRow(
                 icon = vectorResource(Res.drawable.ic_x_logo),
-                title = AppTheme.strings.menuItemFollowUs,
+                title = AppTheme.strings.menu.itemFollowUs,
                 subtitle = "@$X_USERNAME",
                 onClick = {
                     try {
@@ -219,7 +219,7 @@ fun MenuScreen(
             HorizontalDivider(color = AppTheme.colors.dividerColor)
             MenuItemRow(
                 icon = Icons.Filled.Email,
-                title = AppTheme.strings.menuItemContact,
+                title = AppTheme.strings.menu.itemContact,
                 subtitle = SUPPORT_EMAIL,
                 onClick = {
                     try {
@@ -232,7 +232,7 @@ fun MenuScreen(
             HorizontalDivider(color = AppTheme.colors.dividerColor)
             MenuItemRow(
                 icon = Icons.Filled.Settings,
-                title = AppTheme.strings.menuItemSettings,
+                title = AppTheme.strings.menu.itemSettings,
                 onClick = { onAction(MenuUiAction.OnSettingsClicked) }
             )
             HorizontalDivider(color = AppTheme.colors.dividerColor)
@@ -247,9 +247,9 @@ fun MenuScreen(
                 onAction(MenuUiAction.OnSignOutClicked)
             },
             onDismissClick = { showSignOutDialog.value = false },
-            title = AppTheme.strings.profileSignOut,
-            text = AppTheme.strings.profileSignOutConfirm,
-            confirmText = AppTheme.strings.profileSignOut,
+            title = AppTheme.strings.profile.signOut,
+            text = AppTheme.strings.profile.signOutConfirm,
+            confirmText = AppTheme.strings.profile.signOut,
             dismissText = AppTheme.strings.commonCancel,
             isDestructive = true
         )

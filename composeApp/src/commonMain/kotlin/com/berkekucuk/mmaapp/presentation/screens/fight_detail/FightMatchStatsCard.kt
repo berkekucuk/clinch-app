@@ -73,7 +73,7 @@ fun FightMatchStatsCard(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Text(
-                    text = AppTheme.strings.matchStatsTitle,
+                    text = AppTheme.strings.fight.matchStatsTitle,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                     color = AppTheme.colors.textSecondary,
@@ -101,7 +101,7 @@ fun FightMatchStatsCard(
                                 if (isSelected) AppTheme.colors.textPrimary else AppTheme.colors.textSecondary
                             )
 
-                            val label = if (roundNum == 0) AppTheme.strings.roundTotal else AppTheme.strings.roundPrefix(roundNum)
+                            val label = if (roundNum == 0) AppTheme.strings.fight.roundTotal else AppTheme.strings.fight.roundPrefix(roundNum)
 
                             Box(
                                 modifier = Modifier
@@ -131,7 +131,7 @@ fun FightMatchStatsCard(
                     MatchStatRow(
                         leftValue = redKd.toString(),
                         leftNum = redKd.toFloat(),
-                        label = AppTheme.strings.matchStatsKnockdowns,
+                        label = AppTheme.strings.fight.matchStatsKnockdowns,
                         rightValue = blueKd.toString(),
                         rightNum = blueKd.toFloat()
                     )
@@ -148,7 +148,7 @@ fun FightMatchStatsCard(
                     MatchStatRow(
                         leftValue = "$redSigLanded/$redSigAttempted ($redSigPct%)",
                         leftNum = redSigLanded.toFloat(),
-                        label = AppTheme.strings.matchStatsSigStrikes,
+                        label = AppTheme.strings.fight.matchStatsSigStrikes,
                         rightValue = "$blueSigLanded/$blueSigAttempted ($blueSigPct%)",
                         rightNum = blueSigLanded.toFloat()
                     )
@@ -162,7 +162,7 @@ fun FightMatchStatsCard(
                     MatchStatRow(
                         leftValue = "$redTotalLanded/$redTotalAttempted",
                         leftNum = redTotalLanded.toFloat(),
-                        label = AppTheme.strings.matchStatsTotalStrikes,
+                        label = AppTheme.strings.fight.matchStatsTotalStrikes,
                         rightValue = "$blueTotalLanded/$blueTotalAttempted",
                         rightNum = blueTotalLanded.toFloat()
                     )
@@ -176,7 +176,7 @@ fun FightMatchStatsCard(
                     MatchStatRow(
                         leftValue = "$redTdLanded/$redTdAttempted",
                         leftNum = redTdLanded.toFloat(),
-                        label = AppTheme.strings.matchStatsTakedowns,
+                        label = AppTheme.strings.fight.matchStatsTakedowns,
                         rightValue = "$blueTdLanded/$blueTdAttempted",
                         rightNum = blueTdLanded.toFloat()
                     )
@@ -188,7 +188,7 @@ fun FightMatchStatsCard(
                     MatchStatRow(
                         leftValue = formatControlTime(redCtrl),
                         leftNum = redCtrl.toFloat(),
-                        label = AppTheme.strings.matchStatsControlTime,
+                        label = AppTheme.strings.fight.matchStatsControlTime,
                         rightValue = formatControlTime(blueCtrl),
                         rightNum = blueCtrl.toFloat()
                     )
@@ -199,7 +199,7 @@ fun FightMatchStatsCard(
                     MatchStatRow(
                         leftValue = redSub.toString(),
                         leftNum = redSub.toFloat(),
-                        label = AppTheme.strings.matchStatsSubAttempts,
+                        label = AppTheme.strings.fight.matchStatsSubAttempts,
                         rightValue = blueSub.toString(),
                         rightNum = blueSub.toFloat()
                     )
@@ -209,7 +209,7 @@ fun FightMatchStatsCard(
                     MatchStatRow(
                         leftValue = redRev.toString(),
                         leftNum = redRev.toFloat(),
-                        label = AppTheme.strings.matchStatsReversals,
+                        label = AppTheme.strings.fight.matchStatsReversals,
                         rightValue = blueRev.toString(),
                         rightNum = blueRev.toFloat()
                     )
@@ -230,7 +230,7 @@ fun FightMatchStatsCard(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Text(
-                    text = AppTheme.strings.matchStatsByTarget,
+                    text = AppTheme.strings.fight.matchStatsByTarget,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                     color = AppTheme.colors.textSecondary,
@@ -248,7 +248,7 @@ fun FightMatchStatsCard(
                     MatchStatRow(
                         leftValue = "$redHeadLanded/$redHeadAttempted",
                         leftNum = redHeadLanded.toFloat(),
-                        label = AppTheme.strings.matchStatsHead,
+                        label = AppTheme.strings.fight.matchStatsHead,
                         rightValue = "$blueHeadLanded/$blueHeadAttempted",
                         rightNum = blueHeadLanded.toFloat()
                     )
@@ -262,7 +262,7 @@ fun FightMatchStatsCard(
                     MatchStatRow(
                         leftValue = "$redBodyLanded/$redBodyAttempted",
                         leftNum = redBodyLanded.toFloat(),
-                        label = AppTheme.strings.matchStatsBody,
+                        label = AppTheme.strings.fight.matchStatsBody,
                         rightValue = "$blueBodyLanded/$blueBodyAttempted",
                         rightNum = blueBodyLanded.toFloat()
                     )
@@ -276,7 +276,7 @@ fun FightMatchStatsCard(
                     MatchStatRow(
                         leftValue = "$redLegLanded/$redLegAttempted",
                         leftNum = redLegLanded.toFloat(),
-                        label = AppTheme.strings.matchStatsLeg,
+                        label = AppTheme.strings.fight.matchStatsLeg,
                         rightValue = "$blueLegLanded/$blueLegAttempted",
                         rightNum = blueLegLanded.toFloat()
                     )
@@ -297,7 +297,7 @@ fun FightMatchStatsCard(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                     Text(
-                        text = AppTheme.strings.matchStatsByPosition,
+                        text = AppTheme.strings.fight.matchStatsByPosition,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
                         color = AppTheme.colors.textSecondary,
@@ -315,7 +315,7 @@ fun FightMatchStatsCard(
                         MatchStatRow(
                             leftValue = "$redDistLanded/$redDistAttempted",
                             leftNum = redDistLanded.toFloat(),
-                            label = AppTheme.strings.matchStatsDistance,
+                            label = AppTheme.strings.fight.matchStatsDistance,
                             rightValue = "$blueDistLanded/$blueDistAttempted",
                             rightNum = blueDistLanded.toFloat()
                         )
@@ -329,7 +329,7 @@ fun FightMatchStatsCard(
                         MatchStatRow(
                             leftValue = "$redClinchLanded/$redClinchAttempted",
                             leftNum = redClinchLanded.toFloat(),
-                            label = AppTheme.strings.matchStatsClinch,
+                            label = AppTheme.strings.fight.matchStatsClinch,
                             rightValue = "$blueClinchLanded/$blueClinchAttempted",
                             rightNum = blueClinchLanded.toFloat()
                         )
@@ -343,7 +343,7 @@ fun FightMatchStatsCard(
                         MatchStatRow(
                             leftValue = "$redGroundLanded/$redGroundAttempted",
                             leftNum = redGroundLanded.toFloat(),
-                            label = AppTheme.strings.matchStatsGround,
+                            label = AppTheme.strings.fight.matchStatsGround,
                             rightValue = "$blueGroundLanded/$blueGroundAttempted",
                             rightNum = blueGroundLanded.toFloat()
                         )

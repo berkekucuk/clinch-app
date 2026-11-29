@@ -148,14 +148,14 @@ fun ProfileEditScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = AppTheme.strings.profileEditTitle,
+                            text = AppTheme.strings.profile.editTitle,
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.titleLarge
                         )
                     },
                     actions = {
                         SaveButton(
-                            text = AppTheme.strings.profileEditSaveChanges,
+                            text = AppTheme.strings.profile.editSaveChanges,
                             onClick = {
                                 focusManager.clearFocus()
                                 keyboardController?.hide()
@@ -237,7 +237,7 @@ fun ProfileEditScreen(
             }
 
             Text(
-                text = AppTheme.strings.profileEditPersonalInfo,
+                text = AppTheme.strings.profile.editPersonalInfo,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
                 color = AppTheme.colors.textSecondary,
@@ -249,7 +249,7 @@ fun ProfileEditScreen(
                 onValueChange = {},
                 readOnly = true,
                 textStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal),
-                label = { Text(AppTheme.strings.profileEditEmail, style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal)) },
+                label = { Text(AppTheme.strings.profile.editEmail, style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal)) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = AppTheme.colors.textSecondary,
                     unfocusedTextColor = AppTheme.colors.textSecondary,
@@ -270,7 +270,7 @@ fun ProfileEditScreen(
                 value = state.fullName,
                 onValueChange = { name -> onAction(ProfileEditUiAction.OnFullNameChanged(name)) },
                 textStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal),
-                label = { Text(AppTheme.strings.profileEditFullName, style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal)) },
+                label = { Text(AppTheme.strings.profile.editFullName, style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal)) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = AppTheme.colors.textPrimary,
                     unfocusedTextColor = AppTheme.colors.textPrimary,
@@ -295,7 +295,7 @@ fun ProfileEditScreen(
                 value = state.username,
                 onValueChange = { username -> onAction(ProfileEditUiAction.OnUsernameChanged(username)) },
                 textStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal),
-                label = { Text(AppTheme.strings.profileEditUsernameLabel, style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal)) },
+                label = { Text(AppTheme.strings.profile.editUsernameLabel, style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal)) },
                 prefix = { Text("@", style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal), color = AppTheme.colors.textSecondary) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = AppTheme.colors.textPrimary,
@@ -330,7 +330,7 @@ fun ProfileEditScreen(
                     onClick = { showDeleteDialog.value = true }
                 ) {
                     Text(
-                        text = AppTheme.strings.profileEditDeleteAccount,
+                        text = AppTheme.strings.profile.editDeleteAccount,
                         color = AppTheme.colors.ufcRed,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium
@@ -346,9 +346,9 @@ fun ProfileEditScreen(
                 showDeleteDialog.value = false
                 onAction(ProfileEditUiAction.OnDeleteAccountClicked)
             },
-            title = AppTheme.strings.profileEditDeleteAccountTitle,
-            text = AppTheme.strings.profileEditDeleteAccountConfirm,
-            confirmText = AppTheme.strings.profileEditDeleteAccount,
+            title = AppTheme.strings.profile.editDeleteAccountTitle,
+            text = AppTheme.strings.profile.editDeleteAccountConfirm,
+            confirmText = AppTheme.strings.profile.editDeleteAccount,
             dismissText = AppTheme.strings.commonCancel,
             isDestructive = true
         )

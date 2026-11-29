@@ -366,7 +366,7 @@ fun StatComparisonRow(
 
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = AppTheme.colors.textSecondary,
                 textAlign = TextAlign.Center,
                 maxLines = 1,

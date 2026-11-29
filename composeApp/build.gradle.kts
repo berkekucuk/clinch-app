@@ -87,6 +87,9 @@ kotlin {
                 implementation(libs.androidx.room.sqlite.wrapper)
                 implementation(project.dependencies.platform(libs.firebase.bom))
                 implementation(libs.firebase.messaging)
+                implementation(libs.media3.exoplayer)
+                implementation(libs.media3.exoplayer.hls)
+                implementation(libs.media3.ui)
             }
         }
 

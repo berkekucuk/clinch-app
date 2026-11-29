@@ -1,4 +1,4 @@
-package com.berkekucuk.mmaapp.core.presentation
+package com.berkekucuk.mmaapp.core.presentation.preferences
 
 import androidx.compose.runtime.staticCompositionLocalOf
 

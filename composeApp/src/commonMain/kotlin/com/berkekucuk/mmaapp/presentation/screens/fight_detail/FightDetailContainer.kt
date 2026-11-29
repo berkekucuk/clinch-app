@@ -34,10 +34,10 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.berkekucuk.mmaapp.core.presentation.AppTheme
-import com.berkekucuk.mmaapp.core.presentation.LocalMeasurementUnit
-import com.berkekucuk.mmaapp.core.presentation.LocalOddsFormat
-import com.berkekucuk.mmaapp.core.presentation.MeasurementUnit
-import com.berkekucuk.mmaapp.core.presentation.formatOdds
+import com.berkekucuk.mmaapp.core.presentation.preferences.LocalMeasurementUnit
+import com.berkekucuk.mmaapp.core.presentation.preferences.LocalOddsFormat
+import com.berkekucuk.mmaapp.core.presentation.preferences.MeasurementUnit
+import com.berkekucuk.mmaapp.core.presentation.preferences.formatOdds
 import com.berkekucuk.mmaapp.core.utils.calculateAgeAtDate
 import com.berkekucuk.mmaapp.domain.model.FightOdds
 import com.berkekucuk.mmaapp.domain.model.OddsMethod

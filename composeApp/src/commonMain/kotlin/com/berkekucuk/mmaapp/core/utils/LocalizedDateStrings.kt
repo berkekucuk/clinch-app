@@ -3,7 +3,7 @@ package com.berkekucuk.mmaapp.core.utils
 import com.berkekucuk.mmaapp.core.presentation.AppTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import com.berkekucuk.mmaapp.core.presentation.AppLanguage
+import com.berkekucuk.mmaapp.core.presentation.preferences.AppLanguage
 
 data class LocalizedDateStrings(
     val months: List<String>,

@@ -1,7 +1,7 @@
 package com.berkekucuk.mmaapp.presentation.screens.fight_detail
 
 import com.berkekucuk.mmaapp.presentation.components.BulletList
-import com.berkekucuk.mmaapp.core.presentation.toDecimalOdds
+import com.berkekucuk.mmaapp.core.presentation.preferences.toDecimalOdds
 import com.berkekucuk.mmaapp.core.utils.predictionPoints
 import com.berkekucuk.mmaapp.core.presentation.AppTheme
 import androidx.compose.foundation.background

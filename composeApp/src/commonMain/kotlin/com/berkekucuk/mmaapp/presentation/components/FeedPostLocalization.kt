@@ -2,7 +2,7 @@ package com.berkekucuk.mmaapp.presentation.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
-import com.berkekucuk.mmaapp.core.presentation.AppLanguage
+import com.berkekucuk.mmaapp.core.presentation.preferences.AppLanguage
 import com.berkekucuk.mmaapp.core.presentation.AppTheme
 import com.berkekucuk.mmaapp.domain.model.FeedPost
 

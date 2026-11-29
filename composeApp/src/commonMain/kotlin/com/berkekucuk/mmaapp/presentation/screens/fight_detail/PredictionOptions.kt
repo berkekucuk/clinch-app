@@ -21,8 +21,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.berkekucuk.mmaapp.core.presentation.AppTheme
-import com.berkekucuk.mmaapp.core.presentation.LocalOddsFormat
-import com.berkekucuk.mmaapp.core.presentation.formatOdds
+import com.berkekucuk.mmaapp.core.presentation.preferences.LocalOddsFormat
+import com.berkekucuk.mmaapp.core.presentation.preferences.formatOdds
 import com.berkekucuk.mmaapp.domain.model.Fight
 import com.berkekucuk.mmaapp.domain.model.OddsMethod
 import com.berkekucuk.mmaapp.domain.model.oddsFor

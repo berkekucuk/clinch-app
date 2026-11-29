@@ -1,6 +1,6 @@
 package com.berkekucuk.mmaapp.core.presentation.strings
 
-import com.berkekucuk.mmaapp.core.presentation.AppLanguage
+import com.berkekucuk.mmaapp.core.presentation.preferences.AppLanguage
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.CommentStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.FeedStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.FightStrings

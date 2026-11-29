@@ -11,7 +11,7 @@ import androidx.core.app.NotificationCompat
 import com.berkekucuk.mmaapp.MainActivity
 import com.berkekucuk.mmaapp.R
 import android.media.RingtoneManager
-import com.berkekucuk.mmaapp.core.presentation.AppLanguage
+import com.berkekucuk.mmaapp.core.presentation.preferences.AppLanguage
 import com.berkekucuk.mmaapp.core.presentation.strings.AppStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.locales.EnStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.locales.TrStrings

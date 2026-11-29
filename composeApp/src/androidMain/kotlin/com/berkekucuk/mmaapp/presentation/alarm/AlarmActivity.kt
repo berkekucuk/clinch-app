@@ -35,7 +35,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.berkekucuk.mmaapp.R
-import com.berkekucuk.mmaapp.core.presentation.AppLanguage
+import com.berkekucuk.mmaapp.core.presentation.preferences.AppLanguage
 import com.berkekucuk.mmaapp.core.presentation.strings.AppStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.locales.EnStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.locales.TrStrings

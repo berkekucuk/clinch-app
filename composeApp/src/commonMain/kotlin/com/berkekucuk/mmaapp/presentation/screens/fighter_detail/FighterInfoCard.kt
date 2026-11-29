@@ -17,8 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.berkekucuk.mmaapp.core.presentation.LocalMeasurementUnit
-import com.berkekucuk.mmaapp.core.presentation.MeasurementUnit
+import com.berkekucuk.mmaapp.core.presentation.preferences.LocalMeasurementUnit
+import com.berkekucuk.mmaapp.core.presentation.preferences.MeasurementUnit
 import com.berkekucuk.mmaapp.domain.model.Fighter
 
 @Composable

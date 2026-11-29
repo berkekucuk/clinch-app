@@ -31,8 +31,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.berkekucuk.mmaapp.core.presentation.LocalOddsFormat
-import com.berkekucuk.mmaapp.core.presentation.formatOdds
+import com.berkekucuk.mmaapp.core.presentation.preferences.LocalOddsFormat
+import com.berkekucuk.mmaapp.core.presentation.preferences.formatOdds
 import com.berkekucuk.mmaapp.domain.model.Prediction
 import com.berkekucuk.mmaapp.presentation.components.pickShortText
 

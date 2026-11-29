@@ -1,6 +1,6 @@
 package com.berkekucuk.mmaapp.core.app
 
-import androidx.compose.material.icons.filled.DynamicFeed
+import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.SportsMma
@@ -16,7 +16,7 @@ data class TopLevelRoute<T : Route>(
 
 val bottomNavItems = listOf(
     TopLevelRoute("Events", Route.Home, Icons.Filled.SportsMma),
-    TopLevelRoute("Feed", Route.Feed, Icons.Filled.DynamicFeed),
+    TopLevelRoute("Feed", Route.Feed, Icons.Filled.Forum),
     TopLevelRoute("Rankings", Route.Rankings, Icons.Filled.Leaderboard),
     TopLevelRoute("Leaderboard", Route.Leaderboard, Icons.Filled.EmojiEvents),
     TopLevelRoute("Menu", Route.Menu, Icons.Filled.Menu)

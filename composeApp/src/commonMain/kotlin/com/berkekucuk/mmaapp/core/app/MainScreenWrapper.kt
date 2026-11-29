@@ -1,6 +1,6 @@
 package com.berkekucuk.mmaapp.core.app
 
-import com.berkekucuk.mmaapp.presentation.screens.news.NewsScreenRoot
+import com.berkekucuk.mmaapp.presentation.screens.feed.FeedScreenRoot
 import com.berkekucuk.mmaapp.core.presentation.AppTheme
 import com.berkekucuk.mmaapp.presentation.screens.home.HomeScreenRoot
 import com.berkekucuk.mmaapp.presentation.screens.leaderboard.LeaderboardScreenRoot
@@ -38,7 +38,7 @@ fun MainScreenWrapper(
     onNavigateToSettings: () -> Unit,
     onNavigateToUserSearch: () -> Unit,
     onNavigateToSendNotification: () -> Unit,
-    onNavigateToNewsDetail: (String) -> Unit,
+    onNavigateToFeedDetail: (String) -> Unit,
 ) {
     val bottomNavController = rememberNavController()
     val navBackStackEntry by bottomNavController.currentBackStackEntryAsState()
@@ -63,7 +63,7 @@ fun MainScreenWrapper(
                         val label = when (item.route) {
                             Route.Home -> AppTheme.strings.navEvents
                             Route.Leaderboard -> AppTheme.strings.navLeaderboard
-                            Route.News -> AppTheme.strings.navNews
+                            Route.Feed -> AppTheme.strings.navFeed
                             Route.Rankings -> AppTheme.strings.navRankings
                             Route.Menu -> AppTheme.strings.navMenu
                             else -> item.name
@@ -136,9 +136,9 @@ fun MainScreenWrapper(
                 )
             }
 
-            composable<Route.News> {
-                NewsScreenRoot(
-                    onNavigateToNewsDetail = onNavigateToNewsDetail
+            composable<Route.Feed> {
+                FeedScreenRoot(
+                    onNavigateToFeedDetail = onNavigateToFeedDetail
                 )
             }
 

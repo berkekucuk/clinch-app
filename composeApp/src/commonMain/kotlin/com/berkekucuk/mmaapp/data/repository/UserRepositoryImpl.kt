@@ -96,9 +96,9 @@ class UserRepositoryImpl(
         }
     }
 
-    override suspend fun reportNewsComment(commentId: String, reason: String): Result<Unit> {
+    override suspend fun reportXFeedComment(commentId: String, reason: String): Result<Unit> {
         return runSuspendCatching {
-            remoteDataSource.reportUser(reason = reason, newsCommentId = commentId)
+            remoteDataSource.reportUser(reason = reason, feedCommentId = commentId)
         }
     }
 

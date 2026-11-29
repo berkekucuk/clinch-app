@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.channels.Channel
 import com.berkekucuk.mmaapp.core.presentation.AppLanguage
 import com.berkekucuk.mmaapp.core.presentation.colors.DarkColors
-import com.berkekucuk.mmaapp.core.presentation.strings.EnStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.locales.EnStrings
 import com.berkekucuk.mmaapp.core.presentation.colors.LightColors
 import com.berkekucuk.mmaapp.core.presentation.colors.LocalAppColors
 import com.berkekucuk.mmaapp.core.presentation.strings.LocalAppStrings
@@ -28,7 +28,7 @@ import com.berkekucuk.mmaapp.core.presentation.MeasurementUnit
 import com.berkekucuk.mmaapp.core.presentation.OddsFormat
 import com.berkekucuk.mmaapp.core.presentation.ThemeMode
 import com.berkekucuk.mmaapp.core.presentation.LocalThemeMode
-import com.berkekucuk.mmaapp.core.presentation.strings.TrStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.locales.TrStrings
 import com.berkekucuk.mmaapp.core.storage.LanguageStorage
 import com.berkekucuk.mmaapp.core.storage.MeasurementUnitStorage
 import com.berkekucuk.mmaapp.core.storage.OddsFormatStorage

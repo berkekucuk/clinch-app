@@ -13,8 +13,8 @@ import com.berkekucuk.mmaapp.R
 import android.media.RingtoneManager
 import com.berkekucuk.mmaapp.core.presentation.AppLanguage
 import com.berkekucuk.mmaapp.core.presentation.strings.AppStrings
-import com.berkekucuk.mmaapp.core.presentation.strings.EnStrings
-import com.berkekucuk.mmaapp.core.presentation.strings.TrStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.locales.EnStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.locales.TrStrings
 import com.berkekucuk.mmaapp.core.storage.LanguageStorage
 import kotlin.random.Random
 

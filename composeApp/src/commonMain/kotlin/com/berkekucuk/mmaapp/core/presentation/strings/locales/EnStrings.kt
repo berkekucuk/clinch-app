@@ -1,6 +1,16 @@
-package com.berkekucuk.mmaapp.core.presentation.strings
+package com.berkekucuk.mmaapp.core.presentation.strings.locales
 
 import com.berkekucuk.mmaapp.core.presentation.AppLanguage
+import com.berkekucuk.mmaapp.core.presentation.strings.AppStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.CommentStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.FeedStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.FightStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.FighterStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.MenuStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.NotificationStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.PredictionStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.ProfileStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.SettingsStrings
 import com.berkekucuk.mmaapp.core.utils.AppError
 import com.berkekucuk.mmaapp.domain.enums.ReportReason
 

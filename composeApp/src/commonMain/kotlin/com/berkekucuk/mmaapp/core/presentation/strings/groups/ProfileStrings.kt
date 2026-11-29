@@ -1,4 +1,4 @@
-package com.berkekucuk.mmaapp.core.presentation.strings
+package com.berkekucuk.mmaapp.core.presentation.strings.groups
 
 data class ProfileStrings(
     val signOut: String,

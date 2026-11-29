@@ -37,8 +37,8 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.berkekucuk.mmaapp.R
 import com.berkekucuk.mmaapp.core.presentation.AppLanguage
 import com.berkekucuk.mmaapp.core.presentation.strings.AppStrings
-import com.berkekucuk.mmaapp.core.presentation.strings.EnStrings
-import com.berkekucuk.mmaapp.core.presentation.strings.TrStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.locales.EnStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.locales.TrStrings
 import com.berkekucuk.mmaapp.core.storage.LanguageStorage
 import com.berkekucuk.mmaapp.core.presentation.colors.DarkColors
 import org.koin.android.ext.android.inject

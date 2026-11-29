@@ -124,7 +124,7 @@ private fun AuthorLine(
             tint = AppTheme.colors.textPrimary,
             modifier = Modifier
                 .padding(start = 8.dp)
-                .size(14.dp)
+                .size(12.dp)
         )
     }
 }

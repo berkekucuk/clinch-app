@@ -7,6 +7,7 @@ import com.berkekucuk.mmaapp.domain.model.OddsMethod
 data class FightDetailUiState(
     val isRefreshing: Boolean = false,
     val fight: Fight? = null,
+    val fighterRanks: Map<String, Int> = emptyMap(),
     val error: AppError? = null,
     val showSignInSheet: Boolean = false,
     val showSignInSuccess: Boolean = false,

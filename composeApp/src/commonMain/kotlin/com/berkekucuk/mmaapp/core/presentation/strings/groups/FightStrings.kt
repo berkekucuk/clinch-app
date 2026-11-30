@@ -12,6 +12,8 @@ data class FightStrings(
     val oddsRound: (Int) -> String,
     val oddsNotAnnounced: String,
     val detailLabelRecord: String,
+    val detailLabelRank: String,
+    val rankChampion: String,
     val detailLabelRoundsFormat: String,
     val detailLabelRoundSummary: String,
     val detailLabelReferee: String,

@@ -52,6 +52,8 @@ import kotlin.time.Instant
 fun FightDetailContainer(
     redCorner: Participant?,
     blueCorner: Participant?,
+    redRank: Int?,
+    blueRank: Int?,
     eventDate: Instant?,
     odds: List<FightOdds>,
     isCompleted: Boolean,
@@ -77,6 +79,15 @@ fun FightDetailContainer(
     ).map { (left, label, right) -> Triple(left?.formatOdds(oddsFormat), label, right?.formatOdds(oddsFormat)) }
     val canExpandOdds = detailedOddsRows.isNotEmpty() || !isCompleted
     var showDetailedOdds by rememberSaveable { mutableStateOf(false) }
+
+    val championLabel = AppTheme.strings.fight.rankChampion
+    val rankLabel: (Int?) -> String? = { rank ->
+        when (rank) {
+            null -> null
+            0 -> championLabel
+            else -> "#$rank"
+        }
+    }
 
     val rows = buildList {
         add(Triple(redFighterAge, AppTheme.strings.fight.detailLabelAge, blueFighterAge))
@@ -114,6 +125,14 @@ fun FightDetailContainer(
             .background(AppTheme.colors.fightItemBackground)
     ) {
         Column {
+            if (redRank != null || blueRank != null) {
+                StatRow(
+                    leftValue = rankLabel(redRank) ?: "—",
+                    label = AppTheme.strings.fight.detailLabelRank,
+                    rightValue = rankLabel(blueRank) ?: "—",
+                )
+                RowDivider()
+            }
             rows.forEach { (leftValue, label, rightValue) ->
                 StatRow(
                     leftValue = leftValue ?: "—",

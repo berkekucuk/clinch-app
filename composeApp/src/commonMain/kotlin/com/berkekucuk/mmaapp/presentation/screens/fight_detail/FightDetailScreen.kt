@@ -285,6 +285,8 @@ fun FightDetailScreen(
                         FightDetailContainer(
                             redCorner = fight?.redCorner,
                             blueCorner = fight?.blueCorner,
+                            redRank = state.fighterRanks[fight?.redCorner?.fighter?.fighterId],
+                            blueRank = state.fighterRanks[fight?.blueCorner?.fighter?.fighterId],
                             eventDate = state.fight?.eventDate,
                             odds = fight?.odds.orEmpty(),
                             isCompleted = fight?.isCompleted == true,

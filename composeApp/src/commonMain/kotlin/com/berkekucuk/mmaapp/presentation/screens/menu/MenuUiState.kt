@@ -11,4 +11,6 @@ data class MenuUiState(
     val username: String? = null,
     val error: AppError? = null,
     val showSignInSuccess: Boolean = false,
+    val showSignOutDialog: Boolean = false,
+    val isSigningOut: Boolean = false,
 )

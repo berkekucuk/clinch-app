@@ -98,7 +98,6 @@ fun MenuScreen(
     // Compose Core States
     val coroutineScope = rememberCoroutineScope()
     val showSignInSheet = remember { mutableStateOf(false) }
-    val showSignOutDialog = remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val isSnackbarSuccess = remember { mutableStateOf(false) }
 
@@ -150,7 +149,7 @@ fun MenuScreen(
                 },
                 actions = {
                     if (state.authState is AuthState.Authenticated) {
-                        IconButton(onClick = { showSignOutDialog.value = true }) {
+                        IconButton(onClick = { onAction(MenuUiAction.OnSignOutClicked) }) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Logout,
                                 contentDescription = AppTheme.strings.profile.signOut,
@@ -239,19 +238,17 @@ fun MenuScreen(
         }
     }
 
-    if (showSignOutDialog.value) {
+    if (state.showSignOutDialog) {
         AppAlertDialog(
-            onDismissRequest = { showSignOutDialog.value = false },
-            onConfirmClick = {
-                showSignOutDialog.value = false
-                onAction(MenuUiAction.OnSignOutClicked)
-            },
-            onDismissClick = { showSignOutDialog.value = false },
+            onDismissRequest = { onAction(MenuUiAction.OnDismissSignOutDialog) },
+            onConfirmClick = { onAction(MenuUiAction.OnConfirmSignOut) },
+            onDismissClick = { onAction(MenuUiAction.OnDismissSignOutDialog) },
             title = AppTheme.strings.profile.signOut,
             text = AppTheme.strings.profile.signOutConfirm,
             confirmText = AppTheme.strings.profile.signOut,
             dismissText = AppTheme.strings.commonCancel,
-            isDestructive = true
+            isDestructive = true,
+            isConfirmLoading = state.isSigningOut,
         )
     }
 

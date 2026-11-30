@@ -73,14 +73,11 @@ class MenuViewModel(
             MenuUiAction.OnSettingsClicked -> {
                 navigateTo(MenuNavigationEvent.ToSettings)
             }
-            MenuUiAction.OnSignOutClicked -> {
-                viewModelScope.launch {
-                    authRepository.signOut()
-                        .onFailure { e ->
-                            _state.update { it.copy(error = AppErrorMapper.map(e)) }
-                        }
-                }
+            MenuUiAction.OnSignOutClicked -> _state.update { it.copy(showSignOutDialog = true) }
+            MenuUiAction.OnDismissSignOutDialog -> {
+                if (!_state.value.isSigningOut) _state.update { it.copy(showSignOutDialog = false) }
             }
+            MenuUiAction.OnConfirmSignOut -> signOut()
             MenuUiAction.OnSendNotificationClicked -> {
                 navigateTo(MenuNavigationEvent.ToSendNotification)
             }
@@ -90,6 +87,21 @@ class MenuViewModel(
             MenuUiAction.OnSignInSuccess -> {
                 _state.update { it.copy(showSignInSuccess = true) }
             }
+        }
+    }
+
+    private fun signOut() {
+        if (_state.value.isSigningOut) return
+
+        viewModelScope.launch {
+            _state.update { it.copy(isSigningOut = true) }
+            authRepository.signOut()
+                .onSuccess {
+                    _state.update { it.copy(isSigningOut = false, showSignOutDialog = false) }
+                }
+                .onFailure { e ->
+                    _state.update { it.copy(isSigningOut = false, showSignOutDialog = false, error = AppErrorMapper.map(e)) }
+                }
         }
     }
 

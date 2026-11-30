@@ -23,6 +23,7 @@ object AppErrorMapper {
                     message.contains("not_authorized") -> AppError.NOT_AUTHORIZED
                     message.contains("comment_banned") -> AppError.COMMENT_BANNED
                     message.contains("ban_not_found") -> AppError.BAN_NOT_FOUND
+                    message.contains("profile_unavailable") -> AppError.PROFILE_UNAVAILABLE
                     message.contains("odds pending") -> AppError.ODDS_NOT_PUBLISHED
                     message.contains("event already over") -> AppError.EVENT_OVER
                     message.contains("fight already over") -> AppError.FIGHT_OVER
@@ -63,5 +64,6 @@ enum class AppError {
     NOT_AUTHORIZED,
     COMMENT_BANNED,
     BAN_NOT_FOUND,
+    PROFILE_UNAVAILABLE,
     UNKNOWN
 }

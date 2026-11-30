@@ -1,11 +1,13 @@
 package com.berkekucuk.mmaapp.presentation.screens.profile
 
 import com.berkekucuk.mmaapp.core.presentation.AppTheme
+import com.berkekucuk.mmaapp.core.utils.AppError
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -54,13 +56,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.unit.dp
 import com.berkekucuk.mmaapp.presentation.components.AppTabRow
 import com.berkekucuk.mmaapp.presentation.components.AppAlertDialog
 import com.berkekucuk.mmaapp.domain.enums.BanAction
 import com.berkekucuk.mmaapp.domain.enums.ProfileSuccessMessage
 import com.berkekucuk.mmaapp.domain.enums.ReportReason
-import com.berkekucuk.mmaapp.presentation.components.LoadingContent
 import com.berkekucuk.mmaapp.presentation.screens.fighter_detail.FighterTopBarTitle
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -113,6 +115,7 @@ fun ProfileScreen(
     // UI Data & Definitions
     val tabs = listOf(AppTheme.strings.profile.tabOverview, AppTheme.strings.profile.tabPredictions)
     val pagerState = rememberPagerState(pageCount = { tabs.size })
+    val visibleProfile = state.profile.takeUnless { state.isProfileUnavailable }
     val message = AppTheme.strings.mapError(state.error) ?: when (state.successMessage) {
         ProfileSuccessMessage.USER_BANNED -> AppTheme.strings.comment.userBanned
         ProfileSuccessMessage.USER_UNBANNED -> AppTheme.strings.comment.userUnbanned
@@ -158,18 +161,18 @@ fun ProfileScreen(
                         }
                     },
                     title = {
-                        state.profile?.user.let {
+                        visibleProfile?.user.let {
                             FighterTopBarTitle(
                                 imageUrl = it?.avatarUrl ?: "",
                                 name = it?.fullName ?: it?.username ?: "",
                                 countryCode = "",
-                                nickname = "@${it?.username ?: ""}",
+                                nickname = it?.username?.let { username -> "@$username" },
                                 showQuotes = false,
                             )
                         }
                     },
                     actions = {
-                        state.profile?.user?.let { user ->
+                        visibleProfile?.user?.let { user ->
                             Row(
                                 modifier = Modifier
                                     .padding(end = if (state.isOwner) 8.dp else 0.dp)
@@ -201,7 +204,7 @@ fun ProfileScreen(
                             }
                         }
 
-                        if (!state.isOwner) {
+                        if (!state.isOwner && !state.isProfileUnavailable) {
                             Box {
                                 IconButton(onClick = { showOverflowMenu = true }) {
                                     Icon(
@@ -288,46 +291,74 @@ fun ProfileScreen(
                     ),
                     scrollBehavior = scrollBehavior,
                 )
-                AppTabRow(
-                    tabs = tabs,
-                    selectedTabIndex = pagerState.currentPage,
-                    onTabSelected = { index -> coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                    containerColor = Color.Transparent
-                )
+                if (!state.isProfileUnavailable) {
+                    AppTabRow(
+                        tabs = tabs,
+                        selectedTabIndex = pagerState.currentPage,
+                        onTabSelected = { index -> coroutineScope.launch { pagerState.animateScrollToPage(index) } },
+                        containerColor = Color.Transparent
+                    )
+                }
             }
         }
     ) { innerPadding ->
-        LoadingContent(
-            isLoading = state.isLoading,
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(AppTheme.colors.pagerBackground),
-                beyondViewportPageCount = 1
-            ) { page ->
-                when (page) {
-                    0 -> {
-                        ProfileOverviewTab(
-                            state = state,
-                            onRefresh = { onAction(ProfileUiAction.OnRefresh) },
-                            onInteractionListClicked = { type -> onAction(ProfileUiAction.OnInteractionListClicked(type)) },
-                            navBarBottomPadding = navBarBottomPadding
-                        )
-                    }
-                    1 -> {
-                        ProfilePredictionsTab(
-                            state = state,
-                            onRefresh = { onAction(ProfileUiAction.OnRefresh) },
-                            onPredictionClicked = { fightId -> onAction(ProfileUiAction.OnPredictionClicked(fightId)) },
-                            onNextPage = { onAction(ProfileUiAction.OnNextPage) },
-                            onPreviousPage = { onAction(ProfileUiAction.OnPreviousPage) },
-                            navBarBottomPadding = navBarBottomPadding
-                        )
+            if (state.isProfileUnavailable) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Block,
+                        contentDescription = null,
+                        tint = AppTheme.colors.textSecondary,
+                        modifier = Modifier.size(40.dp),
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = if (state.isBlockedByMe) {
+                            AppTheme.strings.profile.blockedByYou
+                        } else {
+                            AppTheme.strings.mapError(AppError.PROFILE_UNAVAILABLE).orEmpty()
+                        },
+                        color = AppTheme.colors.textSecondary,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            } else {
+                HorizontalPager(
+                    state = pagerState,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(AppTheme.colors.pagerBackground),
+                    beyondViewportPageCount = 1
+                ) { page ->
+                    when (page) {
+                        0 -> {
+                            ProfileOverviewTab(
+                                state = state,
+                                onRefresh = { onAction(ProfileUiAction.OnRefresh) },
+                                onInteractionListClicked = { type -> onAction(ProfileUiAction.OnInteractionListClicked(type)) },
+                                navBarBottomPadding = navBarBottomPadding
+                            )
+                        }
+                        1 -> {
+                            ProfilePredictionsTab(
+                                state = state,
+                                onRefresh = { onAction(ProfileUiAction.OnRefresh) },
+                                onPredictionClicked = { fightId -> onAction(ProfileUiAction.OnPredictionClicked(fightId)) },
+                                onNextPage = { onAction(ProfileUiAction.OnNextPage) },
+                                onPreviousPage = { onAction(ProfileUiAction.OnPreviousPage) },
+                                navBarBottomPadding = navBarBottomPadding
+                            )
+                        }
                     }
                 }
             }

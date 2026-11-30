@@ -17,6 +17,7 @@ import com.berkekucuk.mmaapp.domain.repository.UserRepository
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -48,8 +49,11 @@ class ProfileViewModel(
 
     private var syncJob: Job? = null
 
+    private val isUnavailableOnServer = MutableStateFlow(false)
+
     init {
         observeModerationRole()
+        observeAvailability()
         observeProfile()
         observePredictions()
         syncProfile()
@@ -66,17 +70,31 @@ class ProfileViewModel(
         }
     }
 
+    private fun observeAvailability() {
+        viewModelScope.launch {
+            combine(
+                userRepository.blockedUserIds,
+                userRepository.getUser(userId),
+                authRepository.currentUserId,
+                isUnavailableOnServer,
+            ) { blockedUserIds, user, currentUserId, isUnavailable ->
+                val isBlockedByMe = currentUserId != null && (userId in blockedUserIds || user?.isBlocked == true)
+                isBlockedByMe to (isBlockedByMe || isUnavailable)
+            }.collect { (isBlockedByMe, isProfileUnavailable) ->
+                _state.update { it.copy(isBlockedByMe = isBlockedByMe, isProfileUnavailable = isProfileUnavailable) }
+            }
+        }
+    }
+
     private fun observeProfile() {
         viewModelScope.launch {
             val currentUserId = authRepository.getAuthenticatedUserId()
-            _state.update {
-                it.copy(isOwner = currentUserId == userId)
-            }
+            _state.update { it.copy(isOwner = currentUserId == userId) }
 
             userRepository.getUserProfile(userId)
                 .collect { profile ->
                     _state.update {
-                        it.copy(profile = profile, isLoading = false)
+                        it.copy(profile = profile)
                     }
                 }
         }
@@ -113,9 +131,17 @@ class ProfileViewModel(
             } else {
                 userRepository.syncUser(userId)
                     .onFailure { e ->
-                        _state.update { it.copy(isRefreshing = false, error = AppErrorMapper.map(e)) }
+                        val error = AppErrorMapper.map(e)
+                        if (error == AppError.PROFILE_UNAVAILABLE) {
+                            isUnavailableOnServer.value = true
+                            userRepository.deleteCachedUserContent(userId)
+                            _state.update { it.copy(isRefreshing = false) }
+                        } else {
+                            _state.update { it.copy(isRefreshing = false, error = error) }
+                        }
                         return@launch
                     }
+                isUnavailableOnServer.value = false
 
                 val interactionDeferred = async { interactionRepository.syncInteractions(userId) }
                 val predictionDeferred = async { syncPredictions(page) }
@@ -222,13 +248,7 @@ class ProfileViewModel(
     private fun blockUser() {
         viewModelScope.launch {
             _state.update { it.copy(showBlockDialog = false, error = null) }
-            val currentUserId = authRepository.getAuthenticatedUserId()
-            if (currentUserId == null) {
-                _state.update { it.copy(error = AppError.UNAUTHENTICATED) }
-                return@launch
-            }
-
-            userRepository.blockUser(currentUserId, userId)
+            userRepository.blockUser(userId)
                 .onSuccess {
                     navigateTo(ProfileNavigationEvent.Back)
                 }

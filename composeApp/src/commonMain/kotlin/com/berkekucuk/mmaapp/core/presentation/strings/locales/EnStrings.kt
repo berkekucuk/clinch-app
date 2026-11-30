@@ -154,6 +154,7 @@ val EnStrings = AppStrings(
         editDeleteAccountTitle = "Delete Account",
         editDeleteAccountConfirm = "Are you sure you want to delete your account? This action cannot be undone and all your data will be permanently removed.",
         removeFighterConfirm = { name -> "Remove $name from your list?" },
+        blockedByYou = "You blocked this user. You can unblock them in Settings > Blocked Users.",
     ),
     percentValue = { value -> "$value%" },
     emptyPredictionList = "No predictions made yet.",
@@ -312,6 +313,7 @@ val EnStrings = AppStrings(
             AppError.COMMENT_BANNED -> "You are banned from commenting."
             AppError.BAN_NOT_FOUND -> "This user has no ban in this scope."
             AppError.UNKNOWN -> "Something went wrong."
+            AppError.PROFILE_UNAVAILABLE -> "This profile isn't available."
             else -> null
         }
     },

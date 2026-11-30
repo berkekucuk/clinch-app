@@ -154,6 +154,7 @@ val TrStrings = AppStrings(
         editDeleteAccountTitle = "Hesabı Sil",
         editDeleteAccountConfirm = "Hesabınızı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz ve tüm verileriniz kalıcı olarak silinecektir.",
         removeFighterConfirm = { name -> "$name listenizden kaldırılsın mı?" },
+        blockedByYou = "Bu kullanıcıyı engellediniz. Engeli Ayarlar > Engellenen Kullanıcılar bölümünden kaldırabilirsiniz.",
     ),
     percentValue = { value -> "%$value" },
     emptyPredictionList = "Henüz tahminde bulunulmadı.",
@@ -320,6 +321,7 @@ val TrStrings = AppStrings(
             AppError.COMMENT_BANNED -> "Yorum yapmanız engellendi."
             AppError.BAN_NOT_FOUND -> "Kullanıcının bu kapsamda bir banı yok."
             AppError.UNKNOWN -> "Bir şeyler ters gitti."
+            AppError.PROFILE_UNAVAILABLE -> "Bu profil görüntülenemiyor."
             else -> null
         }
     },

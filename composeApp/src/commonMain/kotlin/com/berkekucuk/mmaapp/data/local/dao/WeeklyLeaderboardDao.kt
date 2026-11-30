@@ -13,14 +13,13 @@ interface WeeklyLeaderboardDao {
     @Query(
         """
         SELECT * FROM weekly_leaderboard
-        WHERE user_id NOT IN (SELECT blocked_user_id FROM blocked_users WHERE blocker_user_id = :currentUserId)
         ORDER BY 
             weekly_points DESC, 
             leaderboard_points DESC, 
             created_at ASC
         """
     )
-    fun getWeeklyLeaderboard(currentUserId: String): Flow<List<WeeklyLeaderboardEntity>>
+    fun getWeeklyLeaderboard(): Flow<List<WeeklyLeaderboardEntity>>
 
     @Upsert
     suspend fun upsertWeeklyLeaderboard(users: List<WeeklyLeaderboardEntity>)

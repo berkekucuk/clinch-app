@@ -12,7 +12,6 @@ import com.berkekucuk.mmaapp.domain.repository.AuthRepository
 import com.berkekucuk.mmaapp.domain.repository.FeedCommentRepository
 import com.berkekucuk.mmaapp.domain.repository.FeedRepository
 import com.berkekucuk.mmaapp.domain.repository.UserRepository
-import com.berkekucuk.mmaapp.domain.usecase.ObserveBlockedUserIdsUseCase
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,7 +29,6 @@ class FeedDetailViewModel(
     private val commentRepository: FeedCommentRepository,
     private val userRepository: UserRepository,
     private val authRepository: AuthRepository,
-    private val observeBlockedUserIds: ObserveBlockedUserIdsUseCase,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -73,9 +71,9 @@ class FeedDetailViewModel(
             combine(
                 commentRepository.getComments(postId),
                 authRepository.currentUserId,
-                observeBlockedUserIds()
+                userRepository.blockedUserIds,
             ) { allComments, userId, blockedUserIds ->
-                val visible = allComments.filterNot { it.userId in blockedUserIds }
+                val visible = if (userId == null) allComments else allComments.filterNot { it.userId in blockedUserIds }
                 val replies = visible
                     .filter { it.parentId != null }
                     .groupBy { it.parentId!! }

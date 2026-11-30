@@ -43,7 +43,7 @@ class LeaderboardViewModel(
             val currentUserId = authRepository.getAuthenticatedUserId() ?: ""
             currentPageFlow
                 .collectLatest { page ->
-                    leaderboardRepository.getLeaderboard(PAGE_SIZE, page * PAGE_SIZE, currentUserId)
+                    leaderboardRepository.getLeaderboard(PAGE_SIZE, page * PAGE_SIZE)
                         .collect { users ->
                             val isMaxPage = page >= 9
                             val limitedUsers = if (isMaxPage) users.take(99) else users
@@ -63,7 +63,7 @@ class LeaderboardViewModel(
     private fun observeWeeklyLeaderboard() {
         viewModelScope.launch {
             val currentUserId = authRepository.getAuthenticatedUserId() ?: ""
-            leaderboardRepository.getWeeklyLeaderboard(currentUserId)
+            leaderboardRepository.getWeeklyLeaderboard()
                 .collect { users ->
                     _state.update {
                         it.copy(

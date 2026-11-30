@@ -8,6 +8,9 @@ import com.berkekucuk.mmaapp.core.utils.DateTimeProvider
 import com.berkekucuk.mmaapp.domain.model.AppUpdateStatus
 import com.berkekucuk.mmaapp.domain.repository.EventRepository
 import com.berkekucuk.mmaapp.domain.repository.AppVersionRepository
+import com.berkekucuk.mmaapp.domain.repository.AuthRepository
+import com.berkekucuk.mmaapp.domain.repository.UserRepository
+import com.berkekucuk.mmaapp.domain.usecase.SyncUserDataUseCase
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,6 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -24,7 +28,10 @@ import kotlin.time.Duration.Companion.milliseconds
 class HomeViewModel(
     private val eventRepository: EventRepository,
     private val dateTimeProvider: DateTimeProvider,
-    private val appVersionRepository: AppVersionRepository
+    private val appVersionRepository: AppVersionRepository,
+    private val authRepository: AuthRepository,
+    private val userRepository: UserRepository,
+    private val syncUserData: SyncUserDataUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeUiState())
@@ -35,6 +42,7 @@ class HomeViewModel(
     private var isDataReady = false
 
     init {
+        observeSignedInUser()
         val currentYear = dateTimeProvider.currentYear
         _state.update {
             it.copy(
@@ -53,6 +61,17 @@ class HomeViewModel(
         observeCompletedEvents()
         syncEvents()
         checkForUpdate()
+    }
+
+    private fun observeSignedInUser() {
+        viewModelScope.launch {
+            AppStartupState.isReady.first { it }
+            authRepository.currentUserId
+                .distinctUntilChanged()
+                .collectLatest { userId ->
+                    if (userId != null) syncUserData(userId) else userRepository.clearBlockedUsers()
+                }
+        }
     }
 
     private fun checkLoadingState() {

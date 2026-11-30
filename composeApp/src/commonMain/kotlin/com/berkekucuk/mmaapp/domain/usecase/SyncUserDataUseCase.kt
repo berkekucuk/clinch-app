@@ -16,6 +16,7 @@ class SyncUserDataUseCase(
         coroutineScope {
             launch { predictionRepository.syncPredictions(userId, limit = 20, offset = 0) }
             launch { notificationRepository.syncFightNotifications(userId) }
+            launch { userRepository.getBlockedUsers() }
         }
     }
 }

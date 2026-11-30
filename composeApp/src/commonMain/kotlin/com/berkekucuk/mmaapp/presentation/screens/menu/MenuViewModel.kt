@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.berkekucuk.mmaapp.domain.repository.UserRepository
 import com.berkekucuk.mmaapp.domain.repository.AuthRepository
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,13 +12,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.berkekucuk.mmaapp.domain.usecase.SyncUserDataUseCase
 import com.berkekucuk.mmaapp.core.utils.AppErrorMapper
 
 class MenuViewModel(
     private val authRepository: AuthRepository,
     private val userRepository: UserRepository,
-    private val syncUserData: SyncUserDataUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(MenuUiState())
@@ -43,31 +40,21 @@ class MenuViewModel(
                 .collectLatest { userId ->
                     _state.update { it.copy(userId = userId) }
 
-                    if (userId != null) {
-                        coroutineScope {
-                            launch { syncUserData(userId) }
-                            launch {
-                                userRepository.getUser(userId)
-                                    .collect { user ->
-                                        _state.update { state ->
-                                            state.copy(
-                                                avatarUrl = user?.avatarUrl,
-                                                name = user?.fullName,
-                                                username = user?.username
-                                            )
-                                        }
-                                    }
+                    if (userId == null) {
+                        _state.update { it.copy(avatarUrl = null, name = null, username = null) }
+                        return@collectLatest
+                    }
+
+                    userRepository.getUser(userId)
+                        .collect { user ->
+                            _state.update {
+                                it.copy(
+                                    avatarUrl = user?.avatarUrl,
+                                    name = user?.fullName,
+                                    username = user?.username
+                                )
                             }
                         }
-                    } else {
-                        _state.update {
-                            it.copy(
-                                avatarUrl = null,
-                                name = null,
-                                username = null
-                            )
-                        }
-                    }
                 }
         }
     }

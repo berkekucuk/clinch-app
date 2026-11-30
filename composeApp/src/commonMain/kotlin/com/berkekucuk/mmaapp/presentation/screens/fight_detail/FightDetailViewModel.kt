@@ -149,6 +149,7 @@ class FightDetailViewModel(
             is FightDetailUiAction.OnRefresh -> syncFight(isRefreshing = true)
             is FightDetailUiAction.OnEventClicked -> navigateTo(FightDetailNavigationEvent.ToEventDetail(action.eventId))
             is FightDetailUiAction.OnLeaderboardClicked -> navigateTo(FightDetailNavigationEvent.ToLeaderboard)
+            is FightDetailUiAction.OnRankingClicked -> _state.value.fight?.weightClassId?.let { navigateTo(FightDetailNavigationEvent.ToRankingDetail(it)) }
             is FightDetailUiAction.OnSnackbarDismissed -> {
                 _state.update { it.copy(error = null, showSignInSuccess = false) }
             }

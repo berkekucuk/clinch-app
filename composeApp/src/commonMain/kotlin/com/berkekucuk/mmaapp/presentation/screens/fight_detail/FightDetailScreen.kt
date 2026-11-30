@@ -73,6 +73,7 @@ fun FightDetailScreenRoot(
     onNavigateToFighterDetail: (fighterId: String) -> Unit,
     onNavigateToEventDetail: (eventId: String) -> Unit,
     onNavigateToLeaderboard: () -> Unit,
+    onNavigateToRankingDetail: (weightClassId: String) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -96,6 +97,7 @@ fun FightDetailScreenRoot(
                 is FightDetailNavigationEvent.Back -> onNavigateBack()
                 is FightDetailNavigationEvent.ToEventDetail -> onNavigateToEventDetail(event.eventId)
                 is FightDetailNavigationEvent.ToLeaderboard -> onNavigateToLeaderboard()
+                is FightDetailNavigationEvent.ToRankingDetail -> onNavigateToRankingDetail(event.weightClassId)
                 is FightDetailNavigationEvent.RequestNotificationPermission -> {
                     showPermissionRequest.value = true
                 }
@@ -287,6 +289,7 @@ fun FightDetailScreen(
                             blueCorner = fight?.blueCorner,
                             redRank = state.fighterRanks[fight?.redCorner?.fighter?.fighterId],
                             blueRank = state.fighterRanks[fight?.blueCorner?.fighter?.fighterId],
+                            onRankingClick = { onAction(FightDetailUiAction.OnRankingClicked) },
                             eventDate = state.fight?.eventDate,
                             odds = fight?.odds.orEmpty(),
                             isCompleted = fight?.isCompleted == true,

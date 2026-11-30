@@ -9,6 +9,7 @@ sealed interface FightDetailUiAction {
     data class OnEventClicked(val eventId: String): FightDetailUiAction
     data object OnSnackbarDismissed: FightDetailUiAction
     data object OnLeaderboardClicked: FightDetailUiAction
+    data object OnRankingClicked: FightDetailUiAction
 
     // Notifications
     data object OnNotificationIconClicked: FightDetailUiAction

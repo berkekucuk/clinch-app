@@ -264,6 +264,9 @@ fun App() {
                     onNavigateToLeaderboard = {
                         rootNavController.safeNavigate(navigationThrottle, Route.Leaderboard)
                     },
+                    onNavigateToRankingDetail = { weightClassId ->
+                        rootNavController.safeNavigate(navigationThrottle, Route.RankingDetail(weightClassId))
+                    },
                     onNavigateBack = { rootNavController.safeNavigateUp(navigationThrottle) }
                 )
             }

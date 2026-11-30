@@ -6,4 +6,5 @@ sealed interface FightDetailNavigationEvent {
     data class ToEventDetail(val eventId: String) : FightDetailNavigationEvent
     data object RequestNotificationPermission : FightDetailNavigationEvent
     data object ToLeaderboard : FightDetailNavigationEvent
+    data class ToRankingDetail(val weightClassId: String) : FightDetailNavigationEvent
 }

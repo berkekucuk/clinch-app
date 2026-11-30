@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.NorthEast
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -54,6 +55,7 @@ fun FightDetailContainer(
     blueCorner: Participant?,
     redRank: Int?,
     blueRank: Int?,
+    onRankingClick: () -> Unit,
     eventDate: Instant?,
     odds: List<FightOdds>,
     isCompleted: Boolean,
@@ -130,6 +132,8 @@ fun FightDetailContainer(
                     leftValue = rankLabel(redRank) ?: "—",
                     label = AppTheme.strings.fight.detailLabelRank,
                     rightValue = rankLabel(blueRank) ?: "—",
+                    showLinkIcon = true,
+                    onClick = onRankingClick,
                 )
                 RowDivider()
             }
@@ -198,6 +202,7 @@ private fun StatRow(
     label: String,
     rightValue: String,
     isExpanded: Boolean? = null,
+    showLinkIcon: Boolean = false,
     onClick: (() -> Unit)? = null,
 ) {
     val rotation by animateFloatAsState(targetValue = if (isExpanded == true) 180f else 0f)
@@ -237,6 +242,16 @@ private fun StatRow(
                     modifier = Modifier
                         .size(18.dp)
                         .rotate(rotation)
+                )
+            }
+            if (showLinkIcon) {
+                Icon(
+                    imageVector = Icons.Filled.NorthEast,
+                    contentDescription = null,
+                    tint = AppTheme.colors.textSecondary,
+                    modifier = Modifier
+                        .padding(start = 4.dp)
+                        .size(14.dp)
                 )
             }
         }

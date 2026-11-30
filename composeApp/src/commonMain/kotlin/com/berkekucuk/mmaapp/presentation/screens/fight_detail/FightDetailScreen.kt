@@ -108,7 +108,8 @@ fun FightDetailScreenRoot(
     val authHandler = rememberSocialAuthHandler(
         onSuccess = {
             viewModel.onAction(FightDetailUiAction.OnSignInSuccess)
-        }
+        },
+        onError = { viewModel.onAction(FightDetailUiAction.OnSignInFailed(it)) },
     )
 
     FightDetailScreen(

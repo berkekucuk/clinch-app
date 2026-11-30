@@ -212,6 +212,9 @@ class FightDetailViewModel(
             is FightDetailUiAction.OnSignInSuccess -> {
                 _state.update { it.copy(showSignInSuccess = true) }
             }
+            is FightDetailUiAction.OnSignInFailed -> {
+                _state.update { it.copy(error = AppErrorMapper.map(action.error)) }
+            }
         }
     }
 

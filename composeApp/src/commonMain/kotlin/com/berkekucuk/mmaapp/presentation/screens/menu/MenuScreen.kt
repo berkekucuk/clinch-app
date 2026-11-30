@@ -73,7 +73,8 @@ fun MenuScreenRoot(
     val authHandler = rememberSocialAuthHandler(
         onSuccess = {
             viewModel.onAction(MenuUiAction.OnSignInSuccess)
-        }
+        },
+        onError = { viewModel.onAction(MenuUiAction.OnSignInFailed(it)) },
     )
 
     MenuScreen(

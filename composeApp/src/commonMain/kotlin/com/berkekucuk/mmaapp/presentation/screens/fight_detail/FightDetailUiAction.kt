@@ -30,4 +30,5 @@ sealed interface FightDetailUiAction {
     // Auth
     data object OnDismissSignInSheet: FightDetailUiAction
     data object OnSignInSuccess: FightDetailUiAction
+    data class OnSignInFailed(val error: Throwable): FightDetailUiAction
 }

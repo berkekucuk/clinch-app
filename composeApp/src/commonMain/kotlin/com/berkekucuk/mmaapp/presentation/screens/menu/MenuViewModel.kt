@@ -87,6 +87,9 @@ class MenuViewModel(
             MenuUiAction.OnSignInSuccess -> {
                 _state.update { it.copy(showSignInSuccess = true) }
             }
+            is MenuUiAction.OnSignInFailed -> {
+                _state.update { it.copy(error = AppErrorMapper.map(action.error)) }
+            }
         }
     }
 

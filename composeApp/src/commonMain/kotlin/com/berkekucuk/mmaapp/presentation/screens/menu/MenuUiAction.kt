@@ -10,4 +10,5 @@ sealed interface MenuUiAction {
     data object OnSendNotificationClicked : MenuUiAction
     data object OnSnackbarDismissed : MenuUiAction
     data object OnSignInSuccess : MenuUiAction
+    data class OnSignInFailed(val error: Throwable) : MenuUiAction
 }

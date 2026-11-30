@@ -10,7 +10,6 @@ import com.berkekucuk.mmaapp.domain.model.AuthState
 import com.berkekucuk.mmaapp.domain.repository.AuthRepository
 import com.berkekucuk.mmaapp.domain.repository.EventCommentRepository
 import com.berkekucuk.mmaapp.domain.repository.UserRepository
-import com.berkekucuk.mmaapp.domain.usecase.ObserveBlockedUserIdsUseCase
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -25,7 +24,6 @@ class EventCommentsViewModel(
     private val commentRepository: EventCommentRepository,
     private val userRepository: UserRepository,
     private val authRepository: AuthRepository,
-    private val observeBlockedUserIds: ObserveBlockedUserIdsUseCase,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -59,9 +57,10 @@ class EventCommentsViewModel(
             combine(
                 commentRepository.getComments(eventId),
                 authRepository.currentUserId,
-                observeBlockedUserIds()
+                userRepository.blockedUserIds,
             ) { comments, userId, blockedUserIds ->
-                userId to comments.filterNot { it.userId in blockedUserIds }
+                val visible = if (userId == null) comments else comments.filterNot { it.userId in blockedUserIds }
+                userId to visible
             }.collect { (userId, comments) ->
                 commentRepository.markCommentsSeen(eventId)
                 _state.update {

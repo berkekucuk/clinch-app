@@ -14,4 +14,5 @@ data class UserDto(
     @SerialName("created_at") val createdAt: Instant? = null,
     @SerialName("correct_count") val correctCount: Int? = 0,
     @SerialName("decided_count") val decidedCount: Int? = 0,
+    @SerialName("is_blocked") val isBlocked: Boolean = false,
 )

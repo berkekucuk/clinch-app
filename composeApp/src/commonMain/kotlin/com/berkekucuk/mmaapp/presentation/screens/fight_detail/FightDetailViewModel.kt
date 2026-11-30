@@ -14,7 +14,6 @@ import com.berkekucuk.mmaapp.core.storage.NotificationStorage
 import com.berkekucuk.mmaapp.domain.model.Fight
 import com.berkekucuk.mmaapp.domain.repository.FightRepository
 import com.berkekucuk.mmaapp.domain.repository.WeightClassRepository
-import com.berkekucuk.mmaapp.domain.usecase.SyncUserDataUseCase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -34,7 +33,6 @@ class FightDetailViewModel(
     private val notificationRepository: NotificationRepository,
     private val predictionRepository: PredictionRepository,
     private val notificationStorage: NotificationStorage,
-    private val syncUserData: SyncUserDataUseCase,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -213,9 +211,6 @@ class FightDetailViewModel(
             }
             is FightDetailUiAction.OnSignInSuccess -> {
                 _state.update { it.copy(showSignInSuccess = true) }
-                viewModelScope.launch {
-                    authRepository.getAuthenticatedUserId()?.let { syncUserData(it) }
-                }
             }
         }
     }

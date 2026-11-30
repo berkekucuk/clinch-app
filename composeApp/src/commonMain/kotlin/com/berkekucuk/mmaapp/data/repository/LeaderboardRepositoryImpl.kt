@@ -29,15 +29,15 @@ class LeaderboardRepositoryImpl(
 
     private fun syncUsersKey(limit: Int, offset: Int) = "sync_users_limit_${limit}_offset_${offset}"
 
-    override fun getLeaderboard(limit: Int, offset: Int, currentUserId: String): Flow<List<User>> {
-        return userDao.getLeaderboard(limit, offset, currentUserId)
+    override fun getLeaderboard(limit: Int, offset: Int): Flow<List<User>> {
+        return userDao.getLeaderboard(limit, offset)
             .map { entities -> entities.map { it.toDomain() } }
             .distinctUntilChanged()
             .flowOn(Dispatchers.Default)
     }
 
-    override fun getWeeklyLeaderboard(currentUserId: String): Flow<List<User>> {
-        return weeklyLeaderboardDao.getWeeklyLeaderboard(currentUserId)
+    override fun getWeeklyLeaderboard(): Flow<List<User>> {
+        return weeklyLeaderboardDao.getWeeklyLeaderboard()
             .map { entities -> entities.map { it.toDomainUser() } }
             .distinctUntilChanged()
             .flowOn(Dispatchers.Default)

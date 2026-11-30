@@ -3,7 +3,6 @@ package com.berkekucuk.mmaapp.presentation.screens.blocked_users
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.berkekucuk.mmaapp.core.utils.AppErrorMapper
-import com.berkekucuk.mmaapp.domain.repository.AuthRepository
 import com.berkekucuk.mmaapp.domain.repository.UserRepository
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +13,6 @@ import kotlinx.coroutines.launch
 
 class BlockedUsersViewModel(
     private val userRepository: UserRepository,
-    private val authRepository: AuthRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(BlockedUsersUiState())
@@ -23,23 +21,35 @@ class BlockedUsersViewModel(
     val navigation = _navigation.asSharedFlow()
 
     init {
-        observeBlockedUsers()
+        loadBlockedUsers()
     }
 
-    private fun observeBlockedUsers() {
+    private fun loadBlockedUsers(isRefreshing: Boolean = false) {
         viewModelScope.launch {
-            val currentUserId = authRepository.getAuthenticatedUserId() ?: ""
-            userRepository.getBlockedUsers(currentUserId)
-                .collect { users ->
-                    _state.update { it.copy(blockedUsers = users) }
+            _state.update { it.copy(isRefreshing = isRefreshing, error = null) }
+            userRepository.getBlockedUsers()
+                .onSuccess { users ->
+                    _state.update { it.copy(blockedUsers = users, isLoading = false, isRefreshing = false, loadError = null) }
+                }
+                .onFailure { e ->
+                    val error = AppErrorMapper.map(e)
+                    _state.update {
+                        if (it.blockedUsers.isEmpty()) {
+                            it.copy(isLoading = false, isRefreshing = false, loadError = error)
+                        } else {
+                            it.copy(isLoading = false, isRefreshing = false, error = error)
+                        }
+                    }
                 }
         }
     }
 
     private fun unblockUser(userId: String) {
         viewModelScope.launch {
-            val currentUserId = authRepository.getAuthenticatedUserId() ?: return@launch
-            userRepository.unblockUser(currentUserId, userId)
+            userRepository.unblockUser(userId)
+                .onSuccess {
+                    _state.update { state -> state.copy(blockedUsers = state.blockedUsers.filterNot { it.id == userId }) }
+                }
                 .onFailure { e ->
                     _state.update { it.copy(error = AppErrorMapper.map(e)) }
                 }
@@ -49,7 +59,7 @@ class BlockedUsersViewModel(
     fun onAction(action: BlockedUsersUiAction) {
         when (action) {
             BlockedUsersUiAction.OnBackClicked -> navigateTo(BlockedUsersNavigationEvent.Back)
-            is BlockedUsersUiAction.OnUserClicked -> navigateTo(BlockedUsersNavigationEvent.ToUserProfile(action.userId))
+            BlockedUsersUiAction.OnRefresh -> loadBlockedUsers(isRefreshing = true)
             is BlockedUsersUiAction.OnUnblockClicked -> unblockUser(action.userId)
             BlockedUsersUiAction.OnErrorShown -> _state.update { it.copy(error = null) }
         }

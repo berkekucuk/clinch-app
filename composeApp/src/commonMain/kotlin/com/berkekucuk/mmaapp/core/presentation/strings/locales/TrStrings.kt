@@ -156,6 +156,7 @@ val TrStrings = AppStrings(
         editDeleteAccountTitle = "Hesabı Sil",
         editDeleteAccountConfirm = "Hesabınızı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz ve tüm verileriniz kalıcı olarak silinecektir.",
         removeFighterConfirm = { name -> "$name listenizden kaldırılsın mı?" },
+        blockedByYou = "Bu kullanıcıyı engellediniz. Engeli Ayarlar > Engellenen Kullanıcılar bölümünden kaldırabilirsiniz.",
     ),
     percentValue = { value -> "%$value" },
     emptyPredictionList = "Henüz tahminde bulunulmadı.",
@@ -207,6 +208,7 @@ val TrStrings = AppStrings(
     ),
     unblockUser = "Engeli Kaldır",
     blockedUsersEmpty = "Engellenen kullanıcı yok.",
+    blockedUser = "Engellenen Kullanıcı",
     menu = MenuStrings(
         signInPrompt = "Favori dövüşçülerinizi takip edin, tahminlerle puan kazanın ve gerçek zamanlı etkinlik bildirimleri alın.",
         title = "Menü",
@@ -321,6 +323,7 @@ val TrStrings = AppStrings(
             AppError.NOT_AUTHORIZED -> "Bu işlem için yetkiniz yok."
             AppError.COMMENT_BANNED -> "Yorum yapmanız engellendi."
             AppError.BAN_NOT_FOUND -> "Kullanıcının bu kapsamda bir banı yok."
+            AppError.PROFILE_UNAVAILABLE -> "Bu profil görüntülenemiyor."
             AppError.UNKNOWN -> "Bir şeyler ters gitti."
             else -> null
         }

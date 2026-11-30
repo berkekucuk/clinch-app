@@ -69,7 +69,6 @@ import com.berkekucuk.mmaapp.data.remote.datasource.EventCommentRemoteDataSource
 import com.berkekucuk.mmaapp.data.remote.supabase.EventCommentSupabaseAPI
 import com.berkekucuk.mmaapp.data.repository.EventCommentRepositoryImpl
 import com.berkekucuk.mmaapp.domain.repository.EventCommentRepository
-import com.berkekucuk.mmaapp.domain.usecase.ObserveBlockedUserIdsUseCase
 import com.berkekucuk.mmaapp.domain.usecase.SyncUserDataUseCase
 import com.berkekucuk.mmaapp.presentation.screens.fighter_detail.FighterDetailViewModel
 import com.berkekucuk.mmaapp.presentation.screens.fight_detail.FightDetailViewModel
@@ -296,6 +295,8 @@ val appModule = module {
         UserRepositoryImpl(
             remoteDataSource = get(),
             dao = get(),
+            predictionDao = get(),
+            interactionDao = get(),
             rateLimiter = get()
         )
     }
@@ -361,13 +362,6 @@ val appModule = module {
 
     // use case
     factory {
-        ObserveBlockedUserIdsUseCase(
-            authRepository = get(),
-            userRepository = get()
-        )
-    }
-
-    factory {
         SyncUserDataUseCase(
             userRepository = get(),
             predictionRepository = get(),
@@ -380,7 +374,10 @@ val appModule = module {
         HomeViewModel(
             eventRepository = get(),
             dateTimeProvider = get(),
-            appVersionRepository = get()
+            appVersionRepository = get(),
+            authRepository = get(),
+            userRepository = get(),
+            syncUserData = get()
         )
     }
 
@@ -404,7 +401,6 @@ val appModule = module {
             commentRepository = get(),
             userRepository = get(),
             authRepository = get(),
-            observeBlockedUserIds = get(),
             savedStateHandle = get()
         )
     }
@@ -421,7 +417,6 @@ val appModule = module {
             commentRepository = get(),
             userRepository = get(),
             authRepository = get(),
-            observeBlockedUserIds = get(),
             savedStateHandle = get()
         )
     }
@@ -433,7 +428,6 @@ val appModule = module {
             notificationRepository = get(),
             predictionRepository = get(),
             notificationStorage = get(),
-            syncUserData = get(),
             savedStateHandle = get(),
             fightRepository = get()
         )
@@ -486,8 +480,7 @@ val appModule = module {
     viewModel {
         MenuViewModel(
             authRepository = get(),
-            userRepository = get(),
-            syncUserData = get()
+            userRepository = get()
         )
     }
 
@@ -516,7 +509,6 @@ val appModule = module {
     viewModel {
         BlockedUsersViewModel(
             userRepository = get(),
-            authRepository = get()
         )
     }
 

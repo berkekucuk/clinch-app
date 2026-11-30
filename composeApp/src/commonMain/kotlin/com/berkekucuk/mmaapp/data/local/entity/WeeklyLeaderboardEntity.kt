@@ -13,5 +13,6 @@ data class WeeklyLeaderboardEntity(
     @ColumnInfo(name = "avatar_url") val avatarUrl: String? = null,
     @ColumnInfo(name = "weekly_points") val weeklyPoints: Int = 0,
     @ColumnInfo(name = "leaderboard_points") val leaderboardPoints: Int = 0,
-    @ColumnInfo(name = "created_at") val createdAt: Instant? = null
+    @ColumnInfo(name = "created_at") val createdAt: Instant? = null,
+    @ColumnInfo(name = "is_blocked", defaultValue = "0") val isBlocked: Boolean = false,
 )

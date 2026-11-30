@@ -61,6 +61,7 @@ data class AppStrings(
     val settings: SettingsStrings,
     val unblockUser: String,
     val blockedUsersEmpty: String,
+    val blockedUser: String,
     val menu: MenuStrings,
     val privacyPolicyUrl: String,
     val termsOfServiceUrl: String,

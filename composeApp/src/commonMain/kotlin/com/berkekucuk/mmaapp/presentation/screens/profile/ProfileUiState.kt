@@ -8,9 +8,10 @@ import com.berkekucuk.mmaapp.domain.model.UserProfile
 import com.berkekucuk.mmaapp.domain.model.Prediction
 
 data class ProfileUiState(
-    val isLoading: Boolean = true,
     val isRefreshing: Boolean = false,
     val profile: UserProfile? = null,
+    val isProfileUnavailable: Boolean = false,
+    val isBlockedByMe: Boolean = false,
     val predictions: List<Prediction> = emptyList(),
     val isOwner: Boolean = false,
     val canModerate: Boolean = false,

@@ -25,4 +25,7 @@ interface PredictionDao {
 
     @Upsert
     suspend fun upsertPredictions(entities: List<PredictionEntity>)
+
+    @Query("DELETE FROM predictions WHERE user_id = :userId")
+    suspend fun deletePredictions(userId: String)
 }

@@ -7,13 +7,12 @@ import com.berkekucuk.mmaapp.domain.repository.AuthRepository
 import com.berkekucuk.mmaapp.domain.repository.LeaderboardRepository
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 class LeaderboardViewModel(
     private val leaderboardRepository: LeaderboardRepository,
@@ -39,25 +38,24 @@ class LeaderboardViewModel(
         syncLeaderboard()
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private fun observeOverallLeaderboard() {
         viewModelScope.launch {
             val currentUserId = authRepository.getAuthenticatedUserId() ?: ""
             currentPageFlow
-                .flatMapLatest { page ->
+                .collectLatest { page ->
                     leaderboardRepository.getLeaderboard(PAGE_SIZE, page * PAGE_SIZE, currentUserId)
-                }
-                .collect { users ->
-                    val isMaxPage = currentPageFlow.value >= 9
-                    val limitedUsers = if (isMaxPage) users.take(99) else users
+                        .collect { users ->
+                            val isMaxPage = page >= 9
+                            val limitedUsers = if (isMaxPage) users.take(99) else users
 
-                    _state.update {
-                        it.copy(
-                            overallLeaderboard = limitedUsers,
-                            canGoNext = limitedUsers.size == PAGE_SIZE && !isMaxPage,
-                            currentUserId = currentUserId
-                        )
-                    }
+                            _state.update {
+                                it.copy(
+                                    overallLeaderboard = limitedUsers,
+                                    canGoNext = limitedUsers.size == PAGE_SIZE && !isMaxPage,
+                                    currentUserId = currentUserId
+                                )
+                            }
+                        }
                 }
         }
     }

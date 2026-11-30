@@ -14,15 +14,14 @@ import com.berkekucuk.mmaapp.domain.repository.AuthRepository
 import com.berkekucuk.mmaapp.domain.repository.InteractionRepository
 import com.berkekucuk.mmaapp.domain.repository.PredictionRepository
 import com.berkekucuk.mmaapp.domain.repository.UserRepository
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -83,20 +82,19 @@ class ProfileViewModel(
         }
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private fun observePredictions() {
         viewModelScope.launch {
             currentPageFlow
-                .flatMapLatest { page ->
+                .collectLatest { page ->
                     predictionRepository.getPredictions(userId, limit = 20, offset = page * 20)
-                }
-                .collect { predictions ->
-                    _state.update {
-                        it.copy(
-                            predictions = predictions,
-                            canGoNext = predictions.size == 20
-                        )
-                    }
+                        .collect { predictions ->
+                            _state.update {
+                                it.copy(
+                                    predictions = predictions,
+                                    canGoNext = predictions.size == 20
+                                )
+                            }
+                        }
                 }
         }
     }

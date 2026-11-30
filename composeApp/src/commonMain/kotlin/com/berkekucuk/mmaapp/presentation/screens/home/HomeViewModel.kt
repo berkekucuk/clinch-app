@@ -8,15 +8,14 @@ import com.berkekucuk.mmaapp.core.utils.DateTimeProvider
 import com.berkekucuk.mmaapp.domain.model.AppUpdateStatus
 import com.berkekucuk.mmaapp.domain.repository.EventRepository
 import com.berkekucuk.mmaapp.domain.repository.AppVersionRepository
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -78,17 +77,16 @@ class HomeViewModel(
         }
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private fun observeCompletedEvents() {
         viewModelScope.launch {
             _state
                 .map { it.selectedYear }
                 .distinctUntilChanged()
-                .flatMapLatest { year ->
+                .collectLatest { year ->
                     eventRepository.getCompletedEventsByYear(year)
-                }
-                .collect { events ->
-                    _state.update { it.copy(completedEvents = events) }
+                        .collect { events ->
+                            _state.update { it.copy(completedEvents = events) }
+                        }
                 }
         }
     }

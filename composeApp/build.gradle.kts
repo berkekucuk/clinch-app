@@ -137,8 +137,8 @@ android {
         applicationId = "com.berkekucuk.mmaapp"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 43
-        versionName = "1.10.0"
+        versionCode = 46
+        versionName = "1.11.0"
     }
     packaging {
         resources {

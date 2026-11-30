@@ -91,8 +91,8 @@ fun LeaderboardContainer(
                     ) {
                         RankedFighterRow(
                             rankNumber = (pageMultiplier * LeaderboardViewModel.PAGE_SIZE) + index + 1,
-                            name = user.fullName ?: user.username ?: "Unknown",
-                            record = user.username?.let { "@$it" } ?: "",
+                            name = if (user.isBlocked) AppTheme.strings.blockedUser else user.fullName ?: user.username ?: "Unknown",
+                            record = if (user.isBlocked) "" else user.username?.let { "@$it" } ?: "",
                             imageUrl = user.avatarUrl ?: "",
                             countryCode = null,
                             trailingContent = {

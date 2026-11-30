@@ -14,7 +14,8 @@ fun WeeklyLeaderboardDto.toEntity(): WeeklyLeaderboardEntity {
         avatarUrl = avatarUrl,
         weeklyPoints = weeklyPoints,
         leaderboardPoints = leaderboardPoints,
-        createdAt = createdAt
+        createdAt = createdAt,
+        isBlocked = isBlocked,
     )
 }
 
@@ -25,6 +26,7 @@ fun WeeklyLeaderboardEntity.toDomainUser(): User {
         fullName = fullName,
         avatarUrl = avatarUrl,
         points = weeklyPoints,
-        createdAt = createdAt
+        createdAt = createdAt,
+        isBlocked = isBlocked,
     )
 }

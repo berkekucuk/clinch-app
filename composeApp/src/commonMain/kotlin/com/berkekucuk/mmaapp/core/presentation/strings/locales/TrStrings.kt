@@ -206,6 +206,7 @@ val TrStrings = AppStrings(
     ),
     unblockUser = "Engeli Kaldır",
     blockedUsersEmpty = "Engellenen kullanıcı yok.",
+    blockedUser = "Engellenen Kullanıcı",
     menu = MenuStrings(
         signInPrompt = "Favori dövüşçülerinizi takip edin, tahminlerle puan kazanın ve gerçek zamanlı etkinlik bildirimleri alın.",
         title = "Menü",
@@ -320,8 +321,8 @@ val TrStrings = AppStrings(
             AppError.NOT_AUTHORIZED -> "Bu işlem için yetkiniz yok."
             AppError.COMMENT_BANNED -> "Yorum yapmanız engellendi."
             AppError.BAN_NOT_FOUND -> "Kullanıcının bu kapsamda bir banı yok."
-            AppError.UNKNOWN -> "Bir şeyler ters gitti."
             AppError.PROFILE_UNAVAILABLE -> "Bu profil görüntülenemiyor."
+            AppError.UNKNOWN -> "Bir şeyler ters gitti."
             else -> null
         }
     },

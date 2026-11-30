@@ -13,5 +13,6 @@ data class WeeklyLeaderboardDto(
     @SerialName("avatar_url") val avatarUrl: String? = null,
     @SerialName("weekly_points") val weeklyPoints: Int,
     @SerialName("leaderboard_points") val leaderboardPoints: Int = 0,
-    @SerialName("created_at") val createdAt: Instant? = null
+    @SerialName("created_at") val createdAt: Instant? = null,
+    @SerialName("is_blocked") val isBlocked: Boolean = false,
 )

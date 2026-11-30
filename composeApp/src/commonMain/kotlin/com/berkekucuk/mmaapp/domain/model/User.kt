@@ -14,6 +14,7 @@ data class User(
     val createdAt: Instant?,
     val correctCount: Int = 0,
     val decidedCount: Int = 0,
+    val isBlocked: Boolean = false,
 ) {
     val accuracyPercent: Int? =
         if (decidedCount > 0) (correctCount * 100.0 / decidedCount).roundToInt() else null

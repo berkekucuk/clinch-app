@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.berkekucuk.mmaapp.presentation.components.AppSnackbar
 import com.berkekucuk.mmaapp.presentation.components.ListContainer
+import com.berkekucuk.mmaapp.presentation.components.LoadingContent
 import com.berkekucuk.mmaapp.presentation.components.AppSnackbarEffect
 import com.berkekucuk.mmaapp.presentation.screens.ranking_detail.RankedFighterRow
 import org.koin.compose.viewmodel.koinViewModel
@@ -40,7 +41,6 @@ import org.koin.compose.viewmodel.koinViewModel
 fun BlockedUsersScreenRoot(
     viewModel: BlockedUsersViewModel = koinViewModel(),
     onNavigateBack: () -> Unit,
-    onNavigateToProfile: (String) -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -48,7 +48,6 @@ fun BlockedUsersScreenRoot(
         viewModel.navigation.collect { event ->
             when (event) {
                 is BlockedUsersNavigationEvent.Back -> onNavigateBack()
-                is BlockedUsersNavigationEvent.ToUserProfile -> onNavigateToProfile(event.userId)
             }
         }
     }
@@ -125,67 +124,83 @@ fun BlockedUsersScreen(
             }
         }
     ) { innerPadding ->
-        ListContainer(
-            isRefreshing = false,
-            onRefresh = {},
-            modifier = Modifier.fillMaxSize().padding(innerPadding),
-            contentPadding = PaddingValues(top = 8.dp),
-            verticalSpacing = 0.dp,
-            extraBottomPadding = navBarBottomPadding,
+        LoadingContent(
+            isLoading = state.isLoading,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
         ) {
-            if (state.blockedUsers.isEmpty()) {
-                item(contentType = "EmptyState") {
-                    Box(
-                        modifier = Modifier.fillParentMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = AppTheme.strings.blockedUsersEmpty,
-                            color = AppTheme.colors.textSecondary,
-                            fontSize = 16.sp
-                        )
-                    }
-                }
-            } else {
-                item {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(AppTheme.colors.fightItemBackground)
-                    ) {
-                        state.blockedUsers.forEachIndexed { index, user ->
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 12.dp)
-                            ) {
-                                RankedFighterRow(
-                                    rankNumber = index + 1,
-                                    name = user.fullName ?: user.username ?: "Unknown",
-                                    record = user.username?.let { "@$it" } ?: "",
-                                    imageUrl = user.avatarUrl ?: "",
-                                    countryCode = null,
-                                    trailingContent = {
-                                        TextButton(
-                                            onClick = { onAction(BlockedUsersUiAction.OnUnblockClicked(user.id)) }
-                                        ) {
-                                            Text(
-                                                text = AppTheme.strings.unblockUser,
-                                                color = AppTheme.colors.winnerFrame,
-                                                fontWeight = FontWeight.Bold,
-                                                fontSize = 14.sp
-                                            )
-                                        }
-                                    },
-                                    onFighterClicked = { onAction(BlockedUsersUiAction.OnUserClicked(user.id)) }
-                                )
-
-                                if (index < state.blockedUsers.lastIndex) {
-                                    HorizontalDivider(
-                                        color = AppTheme.colors.dividerColor,
-                                        thickness = 0.8.dp,
+            ListContainer(
+                isRefreshing = state.isRefreshing,
+                onRefresh = { onAction(BlockedUsersUiAction.OnRefresh) },
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(top = 8.dp),
+                verticalSpacing = 0.dp,
+                extraBottomPadding = navBarBottomPadding,
+            ) {
+                if (state.blockedUsers.isEmpty()) {
+                    item(contentType = "EmptyState") {
+                        Column(
+                            modifier = Modifier.fillParentMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                text = AppTheme.strings.mapError(state.loadError) ?: AppTheme.strings.blockedUsersEmpty,
+                                color = AppTheme.colors.textSecondary,
+                                fontSize = 16.sp
+                            )
+                            if (state.loadError != null) {
+                                TextButton(onClick = { onAction(BlockedUsersUiAction.OnRefresh) }) {
+                                    Text(
+                                        text = AppTheme.strings.retry,
+                                        color = AppTheme.colors.winnerFrame,
+                                        fontWeight = FontWeight.Bold
                                     )
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    item {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(AppTheme.colors.fightItemBackground)
+                        ) {
+                            state.blockedUsers.forEachIndexed { index, user ->
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 12.dp)
+                                ) {
+                                    RankedFighterRow(
+                                        rankNumber = index + 1,
+                                        name = user.fullName ?: user.username ?: "Unknown",
+                                        record = user.username?.let { "@$it" } ?: "",
+                                        imageUrl = user.avatarUrl ?: "",
+                                        countryCode = null,
+                                        trailingContent = {
+                                            TextButton(
+                                                onClick = { onAction(BlockedUsersUiAction.OnUnblockClicked(user.id)) }
+                                            ) {
+                                                Text(
+                                                    text = AppTheme.strings.unblockUser,
+                                                    color = AppTheme.colors.winnerFrame,
+                                                    fontWeight = FontWeight.Bold,
+                                                    fontSize = 14.sp
+                                                )
+                                            }
+                                        },
+                                    )
+
+                                    if (index < state.blockedUsers.lastIndex) {
+                                        HorizontalDivider(
+                                            color = AppTheme.colors.dividerColor,
+                                            thickness = 0.8.dp,
+                                        )
+                                    }
                                 }
                             }
                         }

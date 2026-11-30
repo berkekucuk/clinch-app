@@ -85,4 +85,28 @@ class UserSupabaseAPI(
             }
         ).decodeList<UserDto>()
     }
+
+    override suspend fun fetchBlockedUsers(): List<UserDto> {
+        return client.postgrest.rpc(
+            function = "get_blocked_users"
+        ).decodeList<UserDto>()
+    }
+
+    override suspend fun blockUser(userId: String) {
+        client.postgrest.rpc(
+            function = "block_user",
+            parameters = buildJsonObject {
+                put("p_user_id", userId)
+            }
+        )
+    }
+
+    override suspend fun unblockUser(userId: String) {
+        client.postgrest.rpc(
+            function = "unblock_user",
+            parameters = buildJsonObject {
+                put("p_user_id", userId)
+            }
+        )
+    }
 }

@@ -428,9 +428,6 @@ fun App() {
             ) {
                 BlockedUsersScreenRoot(
                     onNavigateBack = { rootNavController.safeNavigateUp(navigationThrottle) },
-                    onNavigateToProfile = { userId ->
-                        rootNavController.safeNavigate(navigationThrottle, Route.Profile(userId))
-                    }
                 )
             }
 

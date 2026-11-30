@@ -4,14 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.berkekucuk.mmaapp.core.utils.AppErrorMapper
 import com.berkekucuk.mmaapp.domain.repository.FeedRepository
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -37,20 +36,19 @@ class FeedViewModel(
         syncPosts()
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private fun observePosts() {
         viewModelScope.launch {
             currentPageFlow
-                .flatMapLatest { page ->
+                .collectLatest { page ->
                     repository.getPosts(limit = PAGE_SIZE, offset = page * PAGE_SIZE)
-                }
-                .collect { posts ->
-                    _state.update {
-                        it.copy(
-                            posts = posts,
-                            canGoNext = posts.size == PAGE_SIZE
-                        )
-                    }
+                        .collect { posts ->
+                            _state.update {
+                                it.copy(
+                                    posts = posts,
+                                    canGoNext = posts.size == PAGE_SIZE
+                                )
+                            }
+                        }
                 }
         }
     }

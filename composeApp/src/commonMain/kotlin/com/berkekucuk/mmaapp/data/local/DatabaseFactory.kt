@@ -16,7 +16,6 @@ import com.berkekucuk.mmaapp.data.local.dao.PredictionDao
 import com.berkekucuk.mmaapp.data.local.dao.RankingDao
 import com.berkekucuk.mmaapp.data.local.dao.UserDao
 import com.berkekucuk.mmaapp.data.local.dao.WeeklyLeaderboardDao
-import com.berkekucuk.mmaapp.data.local.entity.BlockedUserEntity
 import com.berkekucuk.mmaapp.data.local.entity.EventEntity
 import com.berkekucuk.mmaapp.data.local.entity.FightEntity
 import com.berkekucuk.mmaapp.data.local.entity.FightNotificationEntity
@@ -49,11 +48,10 @@ import kotlinx.coroutines.IO
         FightOddsEntity::class,
         FighterFightCrossRef::class,
         InteractionEntity::class,
-        BlockedUserEntity::class,
         WeeklyLeaderboardEntity::class,
         FeedPostEntity::class
     ],
-    version = 44,
+    version = 45,
 )
 
 @TypeConverters(Converters::class)

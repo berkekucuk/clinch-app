@@ -31,14 +31,14 @@ fun RankedFighterRow(
     imageUrl: String,
     countryCode: String? = null,
     trailingContent: @Composable (() -> Unit)? = null,
-    onFighterClicked: () -> Unit
+    onFighterClicked: (() -> Unit)? = null
 ) {
     val rankLabel = if (isChampion) AppTheme.strings.rankingsChampionRankLabel else rankNumber.toString()
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .appClickable { onFighterClicked() }
+            .then(if (onFighterClicked != null) Modifier.appClickable { onFighterClicked() } else Modifier)
             .padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

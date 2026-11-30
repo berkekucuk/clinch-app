@@ -21,4 +21,5 @@ data class ProfileStrings(
     val editDeleteAccountTitle: String,
     val editDeleteAccountConfirm: String,
     val removeFighterConfirm: (String) -> String,
+    val blockedByYou: String,
 )

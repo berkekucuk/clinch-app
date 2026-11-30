@@ -16,6 +16,7 @@ fun UserDto.toEntity(): UserEntity {
         createdAt = createdAt,
         correctCount = correctCount ?: 0,
         decidedCount = decidedCount ?: 0,
+        isBlocked = isBlocked,
     )
 }
 
@@ -29,6 +30,7 @@ fun UserDto.toDomain(): User {
         createdAt = createdAt,
         correctCount = correctCount ?: 0,
         decidedCount = decidedCount ?: 0,
+        isBlocked = isBlocked,
     )
 }
 
@@ -42,6 +44,7 @@ fun UserEntity.toDomain(): User {
         createdAt = createdAt,
         correctCount = correctCount,
         decidedCount = decidedCount,
+        isBlocked = isBlocked,
     )
 }
 

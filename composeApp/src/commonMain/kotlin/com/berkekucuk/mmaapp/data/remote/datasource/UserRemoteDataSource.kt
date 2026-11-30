@@ -12,4 +12,7 @@ interface UserRemoteDataSource {
     suspend fun banUserFromComments(userId: String)
     suspend fun unbanUserFromComments(userId: String)
     suspend fun searchUsers(query: String): List<UserDto>
+    suspend fun fetchBlockedUsers(): List<UserDto>
+    suspend fun blockUser(userId: String)
+    suspend fun unblockUser(userId: String)
 }

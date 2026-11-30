@@ -423,6 +423,7 @@ val appModule = module {
 
     viewModel {
         FightDetailViewModel(
+            weightClassRepository = get(),
             authRepository = get(),
             notificationRepository = get(),
             predictionRepository = get(),

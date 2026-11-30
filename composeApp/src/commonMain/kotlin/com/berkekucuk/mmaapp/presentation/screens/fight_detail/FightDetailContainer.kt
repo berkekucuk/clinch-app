@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.NorthEast
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +53,9 @@ import kotlin.time.Instant
 fun FightDetailContainer(
     redCorner: Participant?,
     blueCorner: Participant?,
+    redRank: Int?,
+    blueRank: Int?,
+    onRankingClick: () -> Unit,
     eventDate: Instant?,
     odds: List<FightOdds>,
     isCompleted: Boolean,
@@ -77,6 +81,15 @@ fun FightDetailContainer(
     ).map { (left, label, right) -> Triple(left?.formatOdds(oddsFormat), label, right?.formatOdds(oddsFormat)) }
     val canExpandOdds = detailedOddsRows.isNotEmpty() || !isCompleted
     var showDetailedOdds by rememberSaveable { mutableStateOf(false) }
+
+    val championLabel = AppTheme.strings.fight.rankChampion
+    val rankLabel: (Int?) -> String? = { rank ->
+        when (rank) {
+            null -> null
+            0 -> championLabel
+            else -> "#$rank"
+        }
+    }
 
     val rows = buildList {
         add(Triple(redFighterAge, AppTheme.strings.fight.detailLabelAge, blueFighterAge))
@@ -114,6 +127,16 @@ fun FightDetailContainer(
             .background(AppTheme.colors.fightItemBackground)
     ) {
         Column {
+            if (redRank != null || blueRank != null) {
+                StatRow(
+                    leftValue = rankLabel(redRank) ?: "—",
+                    label = AppTheme.strings.fight.detailLabelRank,
+                    rightValue = rankLabel(blueRank) ?: "—",
+                    showLinkIcon = true,
+                    onClick = onRankingClick,
+                )
+                RowDivider()
+            }
             rows.forEach { (leftValue, label, rightValue) ->
                 StatRow(
                     leftValue = leftValue ?: "—",
@@ -179,6 +202,7 @@ private fun StatRow(
     label: String,
     rightValue: String,
     isExpanded: Boolean? = null,
+    showLinkIcon: Boolean = false,
     onClick: (() -> Unit)? = null,
 ) {
     val rotation by animateFloatAsState(targetValue = if (isExpanded == true) 180f else 0f)
@@ -218,6 +242,16 @@ private fun StatRow(
                     modifier = Modifier
                         .size(18.dp)
                         .rotate(rotation)
+                )
+            }
+            if (showLinkIcon) {
+                Icon(
+                    imageVector = Icons.Filled.NorthEast,
+                    contentDescription = null,
+                    tint = AppTheme.colors.textSecondary,
+                    modifier = Modifier
+                        .padding(start = 4.dp)
+                        .size(14.dp)
                 )
             }
         }

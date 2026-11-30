@@ -13,6 +13,7 @@ import com.berkekucuk.mmaapp.domain.repository.PredictionRepository
 import com.berkekucuk.mmaapp.core.storage.NotificationStorage
 import com.berkekucuk.mmaapp.domain.model.Fight
 import com.berkekucuk.mmaapp.domain.repository.FightRepository
+import com.berkekucuk.mmaapp.domain.repository.WeightClassRepository
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -20,11 +21,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class FightDetailViewModel(
     private val fightRepository: FightRepository,
+    private val weightClassRepository: WeightClassRepository,
     private val authRepository: AuthRepository,
     private val notificationRepository: NotificationRepository,
     private val predictionRepository: PredictionRepository,
@@ -46,6 +50,7 @@ class FightDetailViewModel(
     init {
         observeAuthState()
         observeFight()
+        observeFighterRanks()
         syncFight()
     }
 
@@ -96,6 +101,23 @@ class FightDetailViewModel(
         }
     }
 
+    private fun observeFighterRanks() {
+        viewModelScope.launch {
+            _state
+                .mapNotNull { it.fight?.weightClassId }
+                .distinctUntilChanged()
+                .collectLatest { weightClassId ->
+                    weightClassRepository.getWeightClassById(weightClassId)
+                        .collect { weightClass ->
+                            val ranks = weightClass?.rankings.orEmpty()
+                                .mapNotNull { ranked -> ranked.fighter?.fighterId?.let { it to ranked.rankNumber } }
+                                .toMap()
+                            _state.update { it.copy(fighterRanks = ranks) }
+                        }
+                }
+        }
+    }
+
     private fun syncFight(isRefreshing: Boolean = false) {
         if (refreshJob?.isActive == true) return
 
@@ -125,6 +147,7 @@ class FightDetailViewModel(
             is FightDetailUiAction.OnRefresh -> syncFight(isRefreshing = true)
             is FightDetailUiAction.OnEventClicked -> navigateTo(FightDetailNavigationEvent.ToEventDetail(action.eventId))
             is FightDetailUiAction.OnLeaderboardClicked -> navigateTo(FightDetailNavigationEvent.ToLeaderboard)
+            is FightDetailUiAction.OnRankingClicked -> _state.value.fight?.weightClassId?.let { navigateTo(FightDetailNavigationEvent.ToRankingDetail(it)) }
             is FightDetailUiAction.OnSnackbarDismissed -> {
                 _state.update { it.copy(error = null, showSignInSuccess = false) }
             }

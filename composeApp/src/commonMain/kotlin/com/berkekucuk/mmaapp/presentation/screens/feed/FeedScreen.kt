@@ -26,6 +26,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import com.berkekucuk.mmaapp.presentation.components.AppAlertDialog
+import com.berkekucuk.mmaapp.presentation.components.BulletList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -76,6 +82,7 @@ fun FeedScreen(
     val listState = rememberLazyListState()
     var lastScrolledPage by rememberSaveable { mutableStateOf(-1) }
     var lastTopPostId by rememberSaveable { mutableStateOf<String?>(null) }
+    var showInfoDialog by remember { mutableStateOf(false) }
 
     // UI Data & Definitions
     val errorMessage = AppTheme.strings.mapError(state.error)
@@ -126,10 +133,19 @@ fun FeedScreen(
                             style = MaterialTheme.typography.titleLarge
                         )
                     },
+                    actions = {
+                        IconButton(onClick = { showInfoDialog = true }) {
+                            Icon(
+                                imageVector = Icons.Default.Info,
+                                contentDescription = AppTheme.strings.contentDescriptionInfo,
+                            )
+                        }
+                    },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Transparent,
                         scrolledContainerColor = Color.Transparent,
-                        titleContentColor = AppTheme.colors.textPrimary
+                        titleContentColor = AppTheme.colors.textPrimary,
+                        actionIconContentColor = AppTheme.colors.textPrimary,
                     ),
                     scrollBehavior = scrollBehavior
                 )
@@ -188,5 +204,15 @@ fun FeedScreen(
                 }
             }
         }
+    }
+
+    if (showInfoDialog) {
+        AppAlertDialog(
+            onDismissRequest = { showInfoDialog = false },
+            onConfirmClick = { showInfoDialog = false },
+            title = AppTheme.strings.feed.infoTitle,
+            content = { BulletList(items = AppTheme.strings.feed.infoItems) },
+            confirmText = AppTheme.strings.leaderboardInfoClose
+        )
     }
 }

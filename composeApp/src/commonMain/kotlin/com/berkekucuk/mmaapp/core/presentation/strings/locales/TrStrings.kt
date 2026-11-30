@@ -248,6 +248,13 @@ val TrStrings = AppStrings(
         deleteConfirm = "Bu gönderi ve tüm yorumları kalıcı olarak silinecek. Emin misiniz?",
         viewOnX = "X'te görüntüle",
         playVideo = "Videoyu oynat",
+        infoTitle = "Akış Hakkında",
+        infoItems = listOf(
+            "Akıştaki içerikler, X'te herkese açık paylaşılan gönderilerden X'in resmî API'si aracılığıyla derlenir.",
+            "Başlık ve özetler yapay zekâ ile otomatik olarak oluşturulur ve orijinal gönderiyi birebir yansıtmayabilir.",
+            "Orijinal paylaşımı görmek için detay ekranında hesap adına dokunabilirsiniz.",
+            "Gönderi, görsel ve videoların tüm hakları sahiplerine aittir. Clinch, X veya herhangi bir resmî spor organizasyonuyla bağlantılı değildir.",
+        ),
     ),
     navRankings = "Sıralamalar",
     navMenu = "Menü",

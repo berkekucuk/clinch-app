@@ -14,4 +14,6 @@ data class FeedStrings(
     val deleteConfirm: String,
     val viewOnX: String,
     val playVideo: String,
+    val infoTitle: String,
+    val infoItems: List<String>,
 )

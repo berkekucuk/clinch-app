@@ -257,7 +257,7 @@ val TrStrings = AppStrings(
         playVideo = "Videoyu oynat",
         infoTitle = "Akış Hakkında",
         infoItems = listOf(
-            "Akıştaki içerikler, X'te herkese açık paylaşılan gönderilerden X'in resmî API'si aracılığıyla derlenir.",
+            "Akıştaki içerikler, X'te herkese açık paylaşılan gönderilerden platformun resmî API'si aracılığıyla derlenir.",
             "Başlık ve özetler yapay zekâ ile otomatik olarak oluşturulur ve orijinal gönderiyi birebir yansıtmayabilir.",
             "Orijinal paylaşımı görmek için detay ekranında hesap adına dokunabilirsiniz.",
             "Gönderi, görsel ve videoların tüm hakları sahiplerine aittir. Clinch, X veya herhangi bir resmî spor organizasyonuyla bağlantılı değildir.",
@@ -298,8 +298,9 @@ val TrStrings = AppStrings(
     leaderboardInfoTitle = "Skor Sistemi",
     leaderboardInfoItems = listOf(
         "Doğru tahmin ettiğiniz her dövüş için, tahmini yaptığınız andaki oran × 10 kadar puan kazanırsınız.",
-        "Örneğin 1.50 oranlı bir dövüşçüyü doğru bilirseniz 15, 3.00 oranlı bir dövüşçüyü doğru bilirseniz 30 puan alırsınız.",
+        "Örneğin bir maçın sonucunu 1.50 oranla doğru tahmin ederseniz 15, 3.00 oranla doğru tahmin ederseniz 30 puan alırsınız.",
         "Yanlış tahminlerde puan kaybetmezsiniz.",
+        "Haftalık sıralama, en son gerçekleşen etkinlikteki tahmin sonuçlarınıza göre hesaplanır.",
     ),
     leaderboardInfoClose = "Kapat",
     tabOverall = "Genel",

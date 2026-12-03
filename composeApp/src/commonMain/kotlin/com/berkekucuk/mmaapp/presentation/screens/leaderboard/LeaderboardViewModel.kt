@@ -33,14 +33,22 @@ class LeaderboardViewModel(
     private var syncJob: Job? = null
 
     init {
+        observeCurrentUser()
         observeOverallLeaderboard()
         observeWeeklyLeaderboard()
         syncLeaderboard()
     }
 
+    private fun observeCurrentUser() {
+        viewModelScope.launch {
+            authRepository.currentUserId.collect { userId ->
+                _state.update { it.copy(currentUserId = userId) }
+            }
+        }
+    }
+
     private fun observeOverallLeaderboard() {
         viewModelScope.launch {
-            val currentUserId = authRepository.getAuthenticatedUserId() ?: ""
             currentPageFlow
                 .collectLatest { page ->
                     leaderboardRepository.getLeaderboard(PAGE_SIZE, page * PAGE_SIZE)
@@ -52,7 +60,6 @@ class LeaderboardViewModel(
                                 it.copy(
                                     overallLeaderboard = limitedUsers,
                                     canGoNext = limitedUsers.size == PAGE_SIZE && !isMaxPage,
-                                    currentUserId = currentUserId
                                 )
                             }
                         }
@@ -62,15 +69,9 @@ class LeaderboardViewModel(
 
     private fun observeWeeklyLeaderboard() {
         viewModelScope.launch {
-            val currentUserId = authRepository.getAuthenticatedUserId() ?: ""
             leaderboardRepository.getWeeklyLeaderboard()
                 .collect { users ->
-                    _state.update {
-                        it.copy(
-                            weeklyLeaderboard = users,
-                            currentUserId = currentUserId
-                        )
-                    }
+                    _state.update { it.copy(weeklyLeaderboard = users) }
                 }
         }
     }

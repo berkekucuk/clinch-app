@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.berkekucuk.mmaapp.presentation.components.FighterImage
@@ -71,7 +72,8 @@ fun FighterTopBarTitle(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = AppTheme.colors.textSecondary,
+                    fontWeight = FontWeight.Medium,
+                    color = AppTheme.colors.textPrimary.copy(alpha = 0.8f),
                 )
             }
         }

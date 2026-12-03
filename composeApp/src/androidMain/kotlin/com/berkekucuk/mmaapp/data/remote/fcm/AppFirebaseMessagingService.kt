@@ -45,12 +45,14 @@ class AppFirebaseMessagingService : FirebaseMessagingService(), KoinComponent {
                 val title = message.notification?.title ?: message.data["title"]
                 val body = message.notification?.body ?: message.data["body"]
                 val eventId = message.data["event_id"]
+                val postId = message.data["post_id"]
 
                 if (title != null && body != null) {
                     notificationManager.showManualNotification(
                         title = title,
                         body = body,
-                        eventId = eventId
+                        eventId = eventId,
+                        postId = postId
                     )
                 }
             }

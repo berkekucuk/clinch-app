@@ -232,7 +232,10 @@ fun InteractionListScreen(
     }
 
     if (state.deletingFighterId != null) {
-        val fighterName = state.interactions.find { it.fighterId == state.deletingFighterId }?.fighter?.name ?: ""
+        val fighterName = remember(state.deletingFighterId) {
+            state.interactions.find { it.fighterId == state.deletingFighterId }?.fighter?.name ?: ""
+        }
+
         AppAlertDialog(
             onDismissRequest = { onAction(InteractionListUiAction.OnDismissRemove) },
             onConfirmClick = { onAction(InteractionListUiAction.OnConfirmRemove) },
@@ -240,6 +243,7 @@ fun InteractionListScreen(
             text = AppTheme.strings.profile.removeFighterConfirm(fighterName),
             confirmText = AppTheme.strings.commonRemove,
             dismissText = AppTheme.strings.commonCancel,
+            isConfirmLoading = state.isRemoving,
         )
     }
 

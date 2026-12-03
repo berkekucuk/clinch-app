@@ -74,11 +74,7 @@ class InteractionListViewModel(
                 it.copy(deletingFighterId = action.fighterId) 
             }
             is InteractionListUiAction.OnConfirmRemove -> {
-                val fighterId = _state.value.deletingFighterId
-                if (fighterId != null) {
-                    removeInteraction(fighterId)
-                }
-                _state.update { it.copy(deletingFighterId = null) }
+                _state.value.deletingFighterId?.let { removeInteraction(it) }
             }
             is InteractionListUiAction.OnDismissRemove -> _state.update { 
                 it.copy(deletingFighterId = null) 
@@ -104,15 +100,23 @@ class InteractionListViewModel(
     }
 
     private fun removeInteraction(fighterId: String) {
+        if (_state.value.isRemoving) return
+
+        val interaction = _state.value.interactions.find { it.fighterId == fighterId }
+        if (interaction == null) {
+            _state.update { it.copy(deletingFighterId = null) }
+            return
+        }
+
         viewModelScope.launch {
-            _state.update { it.copy(error = null) }
-            val interaction = _state.value.interactions.find { it.fighterId == fighterId }
-            interaction?.let { it ->
-                interactionRepository.removeInteraction(it.id)
-                    .onFailure { e ->
-                        _state.update { it.copy(error = AppErrorMapper.map(e)) }
-                    }
-            }
+            _state.update { it.copy(isRemoving = true, error = null) }
+            interactionRepository.removeInteraction(interaction.id)
+                .onSuccess {
+                    _state.update { it.copy(isRemoving = false, deletingFighterId = null) }
+                }
+                .onFailure { e ->
+                    _state.update { it.copy(isRemoving = false, deletingFighterId = null, error = AppErrorMapper.map(e)) }
+                }
         }
     }
 

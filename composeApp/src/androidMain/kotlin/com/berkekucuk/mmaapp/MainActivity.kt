@@ -55,6 +55,11 @@ class MainActivity : ComponentActivity() {
         val eventId = intent.getStringExtra("event_id")
         if (eventId != null) {
             DeepLinkManager.navigateToEvent(eventId)
+            return
+        }
+        val postId = intent.getStringExtra("post_id")
+        if (postId != null) {
+            DeepLinkManager.navigateToFeedPost(postId)
         }
     }
 }

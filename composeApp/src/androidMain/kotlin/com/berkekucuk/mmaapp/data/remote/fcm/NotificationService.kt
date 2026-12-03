@@ -55,10 +55,11 @@ class NotificationService(
         notificationManager.createNotificationChannel(channel)
     }
 
-    fun showManualNotification(title: String, body: String, eventId: String?) {
+    fun showManualNotification(title: String, body: String, eventId: String?, postId: String? = null) {
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             if (eventId != null) putExtra("event_id", eventId)
+            if (postId != null) putExtra("post_id", postId)
         }
 
         val pendingIntent = PendingIntent.getActivity(

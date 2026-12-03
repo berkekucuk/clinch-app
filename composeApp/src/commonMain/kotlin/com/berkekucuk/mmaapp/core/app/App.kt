@@ -61,6 +61,10 @@ object DeepLinkManager {
     fun navigateToEvent(eventId: String) {
         _route.trySend(Route.EventDetail(eventId))
     }
+
+    fun navigateToFeedPost(postId: String) {
+        _route.trySend(Route.FeedDetail(postId))
+    }
 }
 
 @Composable

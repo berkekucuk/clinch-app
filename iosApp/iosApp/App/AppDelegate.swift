@@ -100,6 +100,8 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             DeepLinkManager.shared.navigateToFight(fightId: fightId)
         } else if let eventId = userInfo["event_id"] as? String {
             DeepLinkManager.shared.navigateToEvent(eventId: eventId)
+        } else if let postId = userInfo["post_id"] as? String {
+            DeepLinkManager.shared.navigateToFeedPost(postId: postId)
         }
         
         completionHandler()

@@ -51,6 +51,7 @@ class FeedDetailViewModel(
             repository.getPost(postId)
                 .collect { post ->
                     _state.update { it.copy(post = post) }
+                    if (post == null) repository.syncPost(postId)
                 }
         }
     }

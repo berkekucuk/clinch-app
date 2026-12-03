@@ -10,8 +10,10 @@ import com.berkekucuk.mmaapp.core.presentation.strings.groups.MenuStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.NotificationStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.PredictionStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.ProfileStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.SendNotificationStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.SettingsStrings
 import com.berkekucuk.mmaapp.core.utils.AppError
+import com.berkekucuk.mmaapp.domain.enums.NotificationTarget
 import com.berkekucuk.mmaapp.domain.enums.ReportReason
 
 val EnStrings = AppStrings(
@@ -206,6 +208,10 @@ val EnStrings = AppStrings(
         sectionBlockedUsers = "Blocked Users",
         sectionBlockedUsersSub = "Manage blocked accounts",
         version = { name -> "Version $name" },
+        oddsDecimal = "Decimal",
+        oddsAmerican = "American",
+        measurementMetric = "Metric (cm)",
+        measurementImperial = "Imperial (ft/in)",
     ),
     unblockUser = "Unblock",
     blockedUsersEmpty = "No blocked users.",
@@ -365,4 +371,29 @@ val EnStrings = AppStrings(
     contentDescriptionEventPoster = "Event poster",
     contentDescriptionSendComment = "Send comment",
     contentDescriptionMoreOptions = "More options",
+    contentDescriptionPreviousPage = "Previous page",
+    contentDescriptionNextPage = "Next page",
+    contentDescriptionError = "Error",
+    contentDescriptionAppLogo = "App logo",
+    sendNotification = SendNotificationStrings(
+        title = "Send Notification",
+        send = "Send",
+        section = "Notification",
+        fieldTitle = "Title",
+        fieldBody = "Body",
+        fieldEventId = "Event ID (optional)",
+        fieldTarget = "Target",
+        fieldUsernames = "Usernames (comma separated)",
+        confirmTitle = "Send notification?",
+        confirmMessage = { title, body, target -> "\"$title\"\n$body\n\nTarget: $target" },
+        targetLabel = { target ->
+            when (target) {
+                NotificationTarget.ALL -> "All"
+                NotificationTarget.USERS -> "Users"
+                NotificationTarget.ANDROID -> "Android"
+                NotificationTarget.IOS -> "iOS"
+            }
+        },
+        userCount = { count -> if (count == 1) "1 user" else "$count users" },
+    ),
 )

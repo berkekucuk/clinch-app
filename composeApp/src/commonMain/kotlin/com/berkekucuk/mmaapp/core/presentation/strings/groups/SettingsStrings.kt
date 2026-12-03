@@ -11,4 +11,8 @@ data class SettingsStrings(
     val sectionBlockedUsers: String,
     val sectionBlockedUsersSub: String,
     val version: (name: String) -> String,
+    val oddsDecimal: String,
+    val oddsAmerican: String,
+    val measurementMetric: String,
+    val measurementImperial: String,
 )

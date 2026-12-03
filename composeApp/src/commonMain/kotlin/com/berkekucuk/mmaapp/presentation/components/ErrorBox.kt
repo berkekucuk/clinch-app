@@ -34,7 +34,7 @@ fun ErrorBox(
     ) {
         Icon(
             imageVector = Icons.Default.Warning,
-            contentDescription = "Error Icon",
+            contentDescription = AppTheme.strings.contentDescriptionError,
             tint = AppTheme.colors.loseColor,
             modifier = Modifier.size(20.dp)
         )

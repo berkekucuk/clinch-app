@@ -193,7 +193,7 @@ fun MenuScreen(
             if ((state.authState as? AuthState.Authenticated)?.role == UserRole.ADMIN) {
                 MenuItemRow(
                     icon = Icons.Filled.Notifications,
-                    title = "Send Notification",
+                    title = AppTheme.strings.sendNotification.title,
                     onClick = { onAction(MenuUiAction.OnSendNotificationClicked) }
                 )
                 HorizontalDivider(color = AppTheme.colors.dividerColor)

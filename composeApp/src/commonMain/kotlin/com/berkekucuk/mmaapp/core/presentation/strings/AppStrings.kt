@@ -9,6 +9,7 @@ import com.berkekucuk.mmaapp.core.presentation.strings.groups.MenuStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.NotificationStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.PredictionStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.ProfileStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.SendNotificationStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.SettingsStrings
 import com.berkekucuk.mmaapp.core.utils.AppError
 import com.berkekucuk.mmaapp.domain.enums.ReportReason
@@ -99,4 +100,9 @@ data class AppStrings(
     val contentDescriptionEventPoster: String,
     val contentDescriptionSendComment: String,
     val contentDescriptionMoreOptions: String,
+    val contentDescriptionPreviousPage: String,
+    val contentDescriptionNextPage: String,
+    val contentDescriptionError: String,
+    val contentDescriptionAppLogo: String,
+    val sendNotification: SendNotificationStrings,
 )

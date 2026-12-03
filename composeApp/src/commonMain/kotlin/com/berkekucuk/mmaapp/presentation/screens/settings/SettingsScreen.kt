@@ -162,8 +162,8 @@ fun SettingsScreen(
                     icon = Icons.Default.AttachMoney,
                     title = AppTheme.strings.settings.sectionOdds,
                     subtitle = when (currentOddsFormat) {
-                        OddsFormat.DECIMAL -> "Decimal"
-                        OddsFormat.AMERICAN -> "American"
+                        OddsFormat.DECIMAL -> AppTheme.strings.settings.oddsDecimal
+                        OddsFormat.AMERICAN -> AppTheme.strings.settings.oddsAmerican
                     },
                     onClick = { activeDialog = SettingsDialogType.ODDS }
                 )
@@ -172,8 +172,8 @@ fun SettingsScreen(
                     icon = Icons.Default.Straighten,
                     title = AppTheme.strings.settings.sectionMeasurements,
                     subtitle = when (currentMeasurementUnit) {
-                        MeasurementUnit.METRIC -> "Metric (cm)"
-                        MeasurementUnit.IMPERIAL -> "Imperial (ft/in)"
+                        MeasurementUnit.METRIC -> AppTheme.strings.settings.measurementMetric
+                        MeasurementUnit.IMPERIAL -> AppTheme.strings.settings.measurementImperial
                     },
                     onClick = { activeDialog = SettingsDialogType.MEASUREMENT }
                 )
@@ -273,7 +273,7 @@ fun SettingsScreen(
                     }
                     SettingsDialogType.ODDS -> {
                         SettingsBottomSheetOption(
-                            text = "Decimal",
+                            text = AppTheme.strings.settings.oddsDecimal,
                             isSelected = currentOddsFormat == OddsFormat.DECIMAL,
                             onClick = {
                                 onOddsFormatChange(OddsFormat.DECIMAL)
@@ -281,7 +281,7 @@ fun SettingsScreen(
                             }
                         )
                         SettingsBottomSheetOption(
-                            text = "American",
+                            text = AppTheme.strings.settings.oddsAmerican,
                             isSelected = currentOddsFormat == OddsFormat.AMERICAN,
                             onClick = {
                                 onOddsFormatChange(OddsFormat.AMERICAN)
@@ -291,7 +291,7 @@ fun SettingsScreen(
                     }
                     SettingsDialogType.MEASUREMENT -> {
                         SettingsBottomSheetOption(
-                            text = "Metric (cm)",
+                            text = AppTheme.strings.settings.measurementMetric,
                             isSelected = currentMeasurementUnit == MeasurementUnit.METRIC,
                             onClick = {
                                 onMeasurementUnitChange(MeasurementUnit.METRIC)
@@ -299,7 +299,7 @@ fun SettingsScreen(
                             }
                         )
                         SettingsBottomSheetOption(
-                            text = "Imperial (ft/in)",
+                            text = AppTheme.strings.settings.measurementImperial,
                             isSelected = currentMeasurementUnit == MeasurementUnit.IMPERIAL,
                             onClick = {
                                 onMeasurementUnitChange(MeasurementUnit.IMPERIAL)

@@ -209,7 +209,7 @@ fun ProfileScreen(
                                 IconButton(onClick = { showOverflowMenu = true }) {
                                     Icon(
                                         imageVector = Icons.Default.MoreVert,
-                                        contentDescription = "More options"
+                                        contentDescription = AppTheme.strings.contentDescriptionMoreOptions
                                     )
                                 }
                                 DropdownMenu(

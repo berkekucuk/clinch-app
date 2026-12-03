@@ -10,8 +10,10 @@ import com.berkekucuk.mmaapp.core.presentation.strings.groups.MenuStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.NotificationStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.PredictionStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.ProfileStrings
+import com.berkekucuk.mmaapp.core.presentation.strings.groups.SendNotificationStrings
 import com.berkekucuk.mmaapp.core.presentation.strings.groups.SettingsStrings
 import com.berkekucuk.mmaapp.core.utils.AppError
+import com.berkekucuk.mmaapp.domain.enums.NotificationTarget
 import com.berkekucuk.mmaapp.domain.enums.ReportReason
 
 val TrStrings = AppStrings(
@@ -206,6 +208,10 @@ val TrStrings = AppStrings(
         sectionBlockedUsers = "Engellenen Kullanıcılar",
         sectionBlockedUsersSub = "Engellenen hesapları yönetin",
         version = { name -> "Sürüm $name" },
+        oddsDecimal = "Ondalık",
+        oddsAmerican = "Amerikan",
+        measurementMetric = "Metrik (cm)",
+        measurementImperial = "İngiliz (ft/in)",
     ),
     unblockUser = "Engeli Kaldır",
     blockedUsersEmpty = "Engellenen kullanıcı yok.",
@@ -373,4 +379,29 @@ val TrStrings = AppStrings(
     contentDescriptionEventPoster = "Etkinlik posteri",
     contentDescriptionSendComment = "Yorumu gönder",
     contentDescriptionMoreOptions = "Diğer seçenekler",
+    contentDescriptionPreviousPage = "Önceki sayfa",
+    contentDescriptionNextPage = "Sonraki sayfa",
+    contentDescriptionError = "Hata",
+    contentDescriptionAppLogo = "Uygulama logosu",
+    sendNotification = SendNotificationStrings(
+        title = "Bildirim Gönder",
+        send = "Gönder",
+        section = "Bildirim",
+        fieldTitle = "Başlık",
+        fieldBody = "Mesaj",
+        fieldEventId = "Etkinlik ID (isteğe bağlı)",
+        fieldTarget = "Hedef",
+        fieldUsernames = "Kullanıcı adları (virgülle ayırın)",
+        confirmTitle = "Bildirim gönderilsin mi?",
+        confirmMessage = { title, body, target -> "\"$title\"\n$body\n\nHedef: $target" },
+        targetLabel = { target ->
+            when (target) {
+                NotificationTarget.ALL -> "Tümü"
+                NotificationTarget.USERS -> "Kullanıcılar"
+                NotificationTarget.ANDROID -> "Android"
+                NotificationTarget.IOS -> "iOS"
+            }
+        },
+        userCount = { count -> "$count kullanıcı" },
+    ),
 )

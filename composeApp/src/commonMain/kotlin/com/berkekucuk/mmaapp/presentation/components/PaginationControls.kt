@@ -39,7 +39,7 @@ fun PaginationControls(
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                contentDescription = "Previous Page",
+                contentDescription = AppTheme.strings.contentDescriptionPreviousPage,
                 tint = if (currentPage > 0 && !isRefreshing) AppTheme.colors.textPrimary else AppTheme.colors.textSecondary
             )
         }
@@ -62,7 +62,7 @@ fun PaginationControls(
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = "Next Page",
+                contentDescription = AppTheme.strings.contentDescriptionNextPage,
                 tint = if (canGoNext && !isRefreshing) AppTheme.colors.textPrimary else AppTheme.colors.textSecondary
             )
         }

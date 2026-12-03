@@ -236,7 +236,7 @@ fun AlarmScreen(matchup: String, strings: AppStrings, onDismiss: () -> Unit) {
                 // Logo
                 Image(
                     painter = painterResource(id = R.drawable.app_logo),
-                    contentDescription = "App Logo",
+                    contentDescription = strings.contentDescriptionAppLogo,
                     modifier = Modifier
                         .size(110.dp)
                         .graphicsLayer {

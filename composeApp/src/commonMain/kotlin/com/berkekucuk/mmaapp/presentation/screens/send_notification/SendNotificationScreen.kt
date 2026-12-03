@@ -117,14 +117,14 @@ fun SendNotificationScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = "Send Notification",
+                            text = AppTheme.strings.sendNotification.title,
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.titleLarge
                         )
                     },
                     actions = {
                         SaveButton(
-                            text = "Send",
+                            text = AppTheme.strings.sendNotification.send,
                             onClick = {
                                 focusManager.clearFocus()
                                 keyboardController?.hide()
@@ -163,7 +163,7 @@ fun SendNotificationScreen(
                 .padding(24.dp)
         ) {
             Text(
-                text = "Notification",
+                text = AppTheme.strings.sendNotification.section,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
                 color = AppTheme.colors.textSecondary,
@@ -173,19 +173,19 @@ fun SendNotificationScreen(
             NotificationTextField(
                 value = state.title,
                 onValueChange = { onAction(SendNotificationUiAction.OnTitleChanged(it)) },
-                label = "Title",
+                label = AppTheme.strings.sendNotification.fieldTitle,
             )
             Spacer(modifier = Modifier.height(16.dp))
             NotificationTextField(
                 value = state.body,
                 onValueChange = { onAction(SendNotificationUiAction.OnBodyChanged(it)) },
-                label = "Body",
+                label = AppTheme.strings.sendNotification.fieldBody,
             )
             Spacer(modifier = Modifier.height(16.dp))
             NotificationTextField(
                 value = state.eventId,
                 onValueChange = { onAction(SendNotificationUiAction.OnEventIdChanged(it)) },
-                label = "Event ID (optional)",
+                label = AppTheme.strings.sendNotification.fieldEventId,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -199,7 +199,7 @@ fun SendNotificationScreen(
                 NotificationTextField(
                     value = state.usernames,
                     onValueChange = { onAction(SendNotificationUiAction.OnUsernamesChanged(it)) },
-                    label = "Usernames (comma separated)",
+                    label = AppTheme.strings.sendNotification.fieldUsernames,
                     singleLine = false,
                     minLines = 2,
                 )
@@ -211,10 +211,17 @@ fun SendNotificationScreen(
         AppAlertDialog(
             onDismissRequest = { onAction(SendNotificationUiAction.OnDismissDialog) },
             onConfirmClick = { onAction(SendNotificationUiAction.OnConfirmSend) },
-            title = "Send notification?",
-            text = "\"${state.title}\"\n${state.body}\n\nTarget: " +
-                if (state.target == NotificationTarget.USERS) "${state.parsedUsernames.size} user(s)" else state.target.label,
-            confirmText = "Send",
+            title = AppTheme.strings.sendNotification.confirmTitle,
+            text = AppTheme.strings.sendNotification.confirmMessage(
+                state.title,
+                state.body,
+                if (state.target == NotificationTarget.USERS) {
+                    AppTheme.strings.sendNotification.userCount(state.parsedUsernames.size)
+                } else {
+                    AppTheme.strings.sendNotification.targetLabel(state.target)
+                }
+            ),
+            confirmText = AppTheme.strings.sendNotification.send,
             dismissText = AppTheme.strings.commonCancel,
             isDestructive = false
         )
@@ -235,11 +242,11 @@ private fun TargetDropdown(
         onExpandedChange = { expanded = it },
     ) {
         OutlinedTextField(
-            value = selected.label,
+            value = AppTheme.strings.sendNotification.targetLabel(selected),
             onValueChange = {},
             readOnly = true,
             textStyle = textStyle,
-            label = { Text("Target", style = textStyle) },
+            label = { Text(AppTheme.strings.sendNotification.fieldTarget, style = textStyle) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = AppTheme.colors.textPrimary,
@@ -264,7 +271,7 @@ private fun TargetDropdown(
         ) {
             NotificationTarget.entries.forEach { target ->
                 DropdownMenuItem(
-                    text = { Text(target.label, style = textStyle, color = AppTheme.colors.textPrimary) },
+                    text = { Text(AppTheme.strings.sendNotification.targetLabel(target), style = textStyle, color = AppTheme.colors.textPrimary) },
                     onClick = {
                         onSelected(target)
                         expanded = false

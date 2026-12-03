@@ -205,6 +205,7 @@ val EnStrings = AppStrings(
         themeDark = "Dark Mode",
         sectionBlockedUsers = "Blocked Users",
         sectionBlockedUsersSub = "Manage blocked accounts",
+        version = { name -> "Version $name" },
     ),
     unblockUser = "Unblock",
     blockedUsersEmpty = "No blocked users.",

@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.berkekucuk.mmaapp.core.presentation.preferences.AppLanguage
@@ -25,6 +26,7 @@ import com.berkekucuk.mmaapp.core.presentation.preferences.OddsFormat
 import com.berkekucuk.mmaapp.core.presentation.preferences.ThemeMode
 import com.berkekucuk.mmaapp.core.storage.NotificationStorage
 import com.berkekucuk.mmaapp.core.utils.OnResumeEffect
+import com.berkekucuk.mmaapp.core.utils.getAppVersionName
 import org.koin.compose.koinInject
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.berkekucuk.mmaapp.domain.enums.SettingsDialogType
@@ -79,6 +81,7 @@ fun SettingsScreen(
     var notificationsEnabled by remember { mutableStateOf(false) }
     var activeDialog by remember { mutableStateOf<SettingsDialogType?>(null) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val versionName = remember { getAppVersionName() }
 
     LaunchedEffect(Unit) {
         notificationsEnabled = notificationStorage.load()
@@ -127,65 +130,80 @@ fun SettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 8.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            SettingsCard(
-                icon = Icons.Default.DarkMode,
-                title = AppTheme.strings.settings.sectionTheme,
-                subtitle = when (currentThemeMode) {
-                    ThemeMode.LIGHT -> AppTheme.strings.settings.themeLight
-                    ThemeMode.DARK -> AppTheme.strings.settings.themeDark
-                },
-                onClick = { activeDialog = SettingsDialogType.THEME }
-            )
-
-            SettingsCard(
-                icon = Icons.Default.Language,
-                title = AppTheme.strings.settings.sectionLanguage,
-                subtitle = when (currentLanguage) {
-                    AppLanguage.EN -> "English"
-                    AppLanguage.TR -> "Türkçe"
-                },
-                onClick = { activeDialog = SettingsDialogType.LANGUAGE }
-            )
-
-            SettingsCard(
-                icon = Icons.Default.AttachMoney,
-                title = AppTheme.strings.settings.sectionOdds,
-                subtitle = when (currentOddsFormat) {
-                    OddsFormat.DECIMAL -> "Decimal"
-                    OddsFormat.AMERICAN -> "American"
-                },
-                onClick = { activeDialog = SettingsDialogType.ODDS }
-            )
-
-            SettingsCard(
-                icon = Icons.Default.Straighten,
-                title = AppTheme.strings.settings.sectionMeasurements,
-                subtitle = when (currentMeasurementUnit) {
-                    MeasurementUnit.METRIC -> "Metric (cm)"
-                    MeasurementUnit.IMPERIAL -> "Imperial (ft/in)"
-                },
-                onClick = { activeDialog = SettingsDialogType.MEASUREMENT }
-            )
-
-            SettingsCard(
-                icon = if (notificationsEnabled) Icons.Default.Notifications else Icons.Default.NotificationsOff,
-                title = AppTheme.strings.menu.itemNotifications,
-                subtitle = if (notificationsEnabled) AppTheme.strings.menu.notificationsEnabled else AppTheme.strings.menu.notificationsDisabled,
-                onClick = { notificationStorage.openNotificationSettings() }
-            )
-
-            if (state.authState is AuthState.Authenticated) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 8.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 SettingsCard(
-                    icon = Icons.Default.Block,
-                    title = AppTheme.strings.settings.sectionBlockedUsers,
-                    subtitle = AppTheme.strings.settings.sectionBlockedUsersSub,
-                    onClick = onBlockedUsersClick
+                    icon = Icons.Default.DarkMode,
+                    title = AppTheme.strings.settings.sectionTheme,
+                    subtitle = when (currentThemeMode) {
+                        ThemeMode.LIGHT -> AppTheme.strings.settings.themeLight
+                        ThemeMode.DARK -> AppTheme.strings.settings.themeDark
+                    },
+                    onClick = { activeDialog = SettingsDialogType.THEME }
                 )
+
+                SettingsCard(
+                    icon = Icons.Default.Language,
+                    title = AppTheme.strings.settings.sectionLanguage,
+                    subtitle = when (currentLanguage) {
+                        AppLanguage.EN -> "English"
+                        AppLanguage.TR -> "Türkçe"
+                    },
+                    onClick = { activeDialog = SettingsDialogType.LANGUAGE }
+                )
+
+                SettingsCard(
+                    icon = Icons.Default.AttachMoney,
+                    title = AppTheme.strings.settings.sectionOdds,
+                    subtitle = when (currentOddsFormat) {
+                        OddsFormat.DECIMAL -> "Decimal"
+                        OddsFormat.AMERICAN -> "American"
+                    },
+                    onClick = { activeDialog = SettingsDialogType.ODDS }
+                )
+
+                SettingsCard(
+                    icon = Icons.Default.Straighten,
+                    title = AppTheme.strings.settings.sectionMeasurements,
+                    subtitle = when (currentMeasurementUnit) {
+                        MeasurementUnit.METRIC -> "Metric (cm)"
+                        MeasurementUnit.IMPERIAL -> "Imperial (ft/in)"
+                    },
+                    onClick = { activeDialog = SettingsDialogType.MEASUREMENT }
+                )
+
+                SettingsCard(
+                    icon = if (notificationsEnabled) Icons.Default.Notifications else Icons.Default.NotificationsOff,
+                    title = AppTheme.strings.menu.itemNotifications,
+                    subtitle = if (notificationsEnabled) AppTheme.strings.menu.notificationsEnabled else AppTheme.strings.menu.notificationsDisabled,
+                    onClick = { notificationStorage.openNotificationSettings() }
+                )
+
+                if (state.authState is AuthState.Authenticated) {
+                    SettingsCard(
+                        icon = Icons.Default.Block,
+                        title = AppTheme.strings.settings.sectionBlockedUsers,
+                        subtitle = AppTheme.strings.settings.sectionBlockedUsersSub,
+                        onClick = onBlockedUsersClick
+                    )
+                }
             }
+
+            Text(
+                text = AppTheme.strings.settings.version(versionName),
+                fontSize = 12.sp,
+                color = AppTheme.colors.textSecondary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 12.dp)
+            )
         }
     }
 

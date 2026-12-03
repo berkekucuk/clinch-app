@@ -12,6 +12,10 @@ actual fun getAppVersionCode(): Int {
     return versionString?.toIntOrNull() ?: 1
 }
 
+actual fun getAppVersionName(): String {
+    return NSBundle.mainBundle.infoDictionary?.get("CFBundleShortVersionString") as? String ?: ""
+}
+
 actual fun openStore(androidPackage: String, iosAppId: String) {
     openUrl("https://apps.apple.com/tr/app/clinch-mobile/id$iosAppId")
 }

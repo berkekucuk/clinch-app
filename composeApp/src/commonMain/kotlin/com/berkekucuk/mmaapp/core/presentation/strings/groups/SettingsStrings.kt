@@ -10,4 +10,5 @@ data class SettingsStrings(
     val themeDark: String,
     val sectionBlockedUsers: String,
     val sectionBlockedUsersSub: String,
+    val version: (name: String) -> String,
 )

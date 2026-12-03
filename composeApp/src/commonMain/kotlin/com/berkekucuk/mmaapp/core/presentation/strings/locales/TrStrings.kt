@@ -205,6 +205,7 @@ val TrStrings = AppStrings(
         themeDark = "Koyu Tema",
         sectionBlockedUsers = "Engellenen Kullanıcılar",
         sectionBlockedUsersSub = "Engellenen hesapları yönetin",
+        version = { name -> "Sürüm $name" },
     ),
     unblockUser = "Engeli Kaldır",
     blockedUsersEmpty = "Engellenen kullanıcı yok.",

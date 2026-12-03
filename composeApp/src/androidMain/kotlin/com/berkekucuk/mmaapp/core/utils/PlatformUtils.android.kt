@@ -29,6 +29,15 @@ actual fun getAppVersionCode(): Int {
     }
 }
 
+actual fun getAppVersionName(): String {
+    val context = AndroidPlatformContext.context
+    return try {
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
+    } catch (_: Exception) {
+        ""
+    }
+}
+
 actual fun openStore(androidPackage: String, iosAppId: String) {
     openPlayStorePage(androidPackage)
 }
